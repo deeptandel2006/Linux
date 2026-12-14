@@ -1,0 +1,31 @@
+======================================================================
+[P13] Create user uid 2345 comment student primary group lab secondary compsci
+======================================================================
+QUESTION:
+Create a user with your name and set uid as 2345, comment as student. Primary group as lab and secondary group as compsci. Set the password as Password@123#.
+
+COMMAND SUMMARY:
+  groupadd | useradd -u -c -g -G | passwd
+
+STEPS TO MAKE:
+  Step 1: Create both groups
+      $ groupadd lab
+      $ groupadd compsci
+
+  Step 2: Create user (-g primary, -G secondary)
+      $ useradd -u 2345 -c student -g lab -G compsci yourname
+
+  Step 3: Set password
+      $ echo "yourname:Password@123#" | chpasswd
+
+  Step 4: Show result
+      $ id yourname
+      $ grep yourname /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  groupadd lab
+  groupadd compsci
+  useradd -u 2345 -c student -g lab -G compsci yourname
+  echo "yourname:Password@123#" | chpasswd
+  id yourname
+  grep yourname /etc/passwd

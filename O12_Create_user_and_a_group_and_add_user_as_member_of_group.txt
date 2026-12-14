@@ -1,0 +1,27 @@
+======================================================================
+[O12] Create user and a group and add user as member of group
+======================================================================
+QUESTION:
+Create a user with your name. Create a group, add the user as member of this group. Show the result. (Dec 2016)
+
+COMMAND SUMMARY:
+  useradd | groupadd | usermod -aG | id
+
+STEPS TO MAKE:
+  Step 1: Create user and group
+      $ useradd yourname
+      $ groupadd mygroup
+
+  Step 2: Add user
+      $ usermod -aG mygroup yourname
+
+  Step 3: Show result
+      $ id yourname
+      $ grep mygroup /etc/group
+
+ALL COMMANDS (copy-paste):
+  useradd yourname
+  groupadd mygroup
+  usermod -aG mygroup yourname
+  id yourname
+  grep mygroup /etc/group

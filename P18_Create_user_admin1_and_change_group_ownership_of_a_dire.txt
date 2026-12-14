@@ -1,0 +1,31 @@
+======================================================================
+[P18] Create user admin1 and change group ownership of a directory to apache
+======================================================================
+QUESTION:
+Create a new user as admin1 and change the group ownership of a directory to apache group.
+
+COMMAND SUMMARY:
+  useradd | mkdir | chgrp | ls -ld
+
+STEPS TO MAKE:
+  Step 1: Create user
+      $ useradd admin1
+      $ passwd admin1
+
+  Step 2: Create apache group if missing and a directory
+      $ getent group apache || groupadd apache
+      $ mkdir mydir
+
+  Step 3: Change group ownership
+      $ chgrp apache mydir
+
+  Step 4: Show result
+      $ ls -ld mydir
+
+ALL COMMANDS (copy-paste):
+  useradd admin1
+  passwd admin1
+  getent group apache || groupadd apache
+  mkdir mydir
+  chgrp apache mydir
+  ls -ld mydir

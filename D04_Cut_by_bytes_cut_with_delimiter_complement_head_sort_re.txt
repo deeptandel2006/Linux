@@ -1,0 +1,44 @@
+======================================================================
+[D04] Cut by bytes, cut with delimiter complement, head sort result.txt
+======================================================================
+QUESTION:
+Cut text.txt by byte numbers 1,5,9 and save the output. Cut using delimiter " " and the complement option, print the 2nd field. Read text.txt, filter first 3 lines, sort by field 1 and save to result.txt.
+
+COMMAND SUMMARY:
+  cut -b | cut -d --complement -f | head -3 | sort -k1
+
+STEPS TO MAKE:
+  Step 1: Create text.txt (same data as D01)
+      $ cat > text.txt
+      $ hij klm lkj
+      $ kle ble mnb
+      $ abc cde poi
+      $ qaz wsx edc
+        (Ctrl+D)
+
+  Step 2: Cut by byte numbers 1,5,9 and save
+      $ cut -b 1,5,9 text.txt > bytes.txt
+      $ cat bytes.txt
+
+  Step 3: Cut with delimiter space and complement (prints all fields EXCEPT the 2nd)
+      $ cut -d" " --complement -f2 text.txt
+
+  Step 4: If the 2nd field itself must be printed
+      $ cut -d" " -f2 text.txt
+
+  Step 5: First 3 lines, sort by field 1, save to result.txt
+      $ head -3 text.txt | sort -k1,1 > result.txt
+      $ cat result.txt
+
+ALL COMMANDS (copy-paste):
+  cat > text.txt
+  hij klm lkj
+  kle ble mnb
+  abc cde poi
+  qaz wsx edc
+  cut -b 1,5,9 text.txt > bytes.txt
+  cat bytes.txt
+  cut -d" " --complement -f2 text.txt
+  cut -d" " -f2 text.txt
+  head -3 text.txt | sort -k1,1 > result.txt
+  cat result.txt

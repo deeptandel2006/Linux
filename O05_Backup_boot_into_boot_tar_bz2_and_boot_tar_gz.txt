@@ -1,0 +1,23 @@
+======================================================================
+[O05] Backup /boot into boot.tar.bz2 (and boot.tar.gz)
+======================================================================
+QUESTION:
+Take the backup of /boot directory using tar command in boot.tar.bz2 file. Use appropriate options of tar command. (May 2016, Apr 2017)
+
+COMMAND SUMMARY:
+  tar -cvjf / tar -cvzf
+
+STEPS TO MAKE:
+  Step 1: bzip2 version
+      $ tar -cvjf boot.tar.bz2 /boot
+
+  Step 2: gzip version
+      $ tar -cvzf boot.tar.gz /boot
+
+  Step 3: Show result
+      $ ls -lh boot.tar.*
+
+ALL COMMANDS (copy-paste):
+  tar -cvjf boot.tar.bz2 /boot
+  tar -cvzf boot.tar.gz /boot
+  ls -lh boot.tar.*

@@ -1,0 +1,37 @@
+======================================================================
+[O23] Change hostname to user10.tmv.com / server1.cracker.org and show result
+======================================================================
+QUESTION:
+View the current hostname and then change the hostname as user10.tmv.com (or server1.cracker.org) and show the result. (Nov 2018)
+
+COMMAND SUMMARY:
+  hostname | hostnamectl set-hostname
+
+STEPS TO MAKE:
+  Step 1: View current hostname
+      $ hostname
+      $ hostnamectl
+
+  Step 2: Change hostname
+      $ hostnamectl set-hostname user10.tmv.com
+        # OR (older systems)
+      $ hostname user10.tmv.com
+
+  Step 3: Make it permanent on old systems
+      $ vi /etc/hostname      # put user10.tmv.com
+        # RHEL 6: edit /etc/sysconfig/network -> HOSTNAME=user10.tmv.com
+
+  Step 4: Show result
+      $ hostname
+      $ cat /etc/hostname
+
+ALL COMMANDS (copy-paste):
+  hostname
+  hostnamectl
+  hostnamectl set-hostname user10.tmv.com
+  hostname user10.tmv.com
+  vi /etc/hostname      # put user10.tmv.com
+  hostname
+  cat /etc/hostname
+
+NOTE: Open a new terminal to see the new name in the prompt.

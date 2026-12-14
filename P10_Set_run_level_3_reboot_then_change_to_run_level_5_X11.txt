@@ -1,0 +1,38 @@
+======================================================================
+[P10] Set run level 3 reboot then change to run level 5 (X11)
+======================================================================
+QUESTION:
+Set the run level of your system to 3 then test it by rebooting it and then again change it to X11 i.e. run level 5.
+
+COMMAND SUMMARY:
+  systemctl set-default | reboot | runlevel
+
+STEPS TO MAKE:
+  Step 1: Check current run level
+      $ runlevel
+      $ systemctl get-default
+
+  Step 2: Set run level 3 (multi-user, text mode)
+      $ systemctl set-default multi-user.target
+
+  Step 3: Reboot and test
+      $ reboot
+        # after login:
+      $ runlevel      # should show N 3
+
+  Step 4: Change back to run level 5 (X11 / GUI)
+      $ systemctl set-default graphical.target
+      $ reboot
+      $ runlevel      # should show N 5
+
+ALL COMMANDS (copy-paste):
+  runlevel
+  systemctl get-default
+  systemctl set-default multi-user.target
+  reboot
+  runlevel      # should show N 3
+  systemctl set-default graphical.target
+  reboot
+  runlevel      # should show N 5
+
+NOTE: Old systems (RHEL 5/6): edit /etc/inittab and change id:5:initdefault: to id:3:initdefault: then reboot. Quick switch without reboot: init 3 / init 5  (or systemctl isolate multi-user.target).

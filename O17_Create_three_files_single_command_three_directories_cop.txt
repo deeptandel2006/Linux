@@ -1,0 +1,35 @@
+======================================================================
+[O17] Create three files single command, three directories, copy each file in each directory
+======================================================================
+QUESTION:
+Create three files with single command. Create any three directories. Copy each file in each of these directories. (Apr 2017)
+
+COMMAND SUMMARY:
+  touch | mkdir | cp
+
+STEPS TO MAKE:
+  Step 1: Create three files
+      $ touch f1 f2 f3
+
+  Step 2: Create three directories
+      $ mkdir d1 d2 d3
+
+  Step 3: Copy one file into each directory
+      $ cp f1 d1/
+      $ cp f2 d2/
+      $ cp f3 d3/
+
+  Step 4: (If every file must go in every directory)
+      $ for d in d1 d2 d3; do cp f1 f2 f3 $d/; done
+
+  Step 5: Show result
+      $ ls -R
+
+ALL COMMANDS (copy-paste):
+  touch f1 f2 f3
+  mkdir d1 d2 d3
+  cp f1 d1/
+  cp f2 d2/
+  cp f3 d3/
+  for d in d1 d2 d3; do cp f1 f2 f3 $d/; done
+  ls -R

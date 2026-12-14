@@ -1,0 +1,21 @@
+======================================================================
+[O02] Backup /home into home.tar.bz2 and show size of both in human readable
+======================================================================
+QUESTION:
+Take the backup of /home directory into a file home.tar.bz2 using tar command with appropriate options and show the size of both /home and home.tar.bz2 file in human readable format. (May 2016)
+
+COMMAND SUMMARY:
+  tar -cvjf | du -sh
+
+STEPS TO MAKE:
+  Step 1: Backup with bzip2
+      $ tar -cvjf home.tar.bz2 /home
+
+  Step 2: Sizes
+      $ du -sh /home
+      $ du -h home.tar.bz2
+
+ALL COMMANDS (copy-paste):
+  tar -cvjf home.tar.bz2 /home
+  du -sh /home
+  du -h home.tar.bz2

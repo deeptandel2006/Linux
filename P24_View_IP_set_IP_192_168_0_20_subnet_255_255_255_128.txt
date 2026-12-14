@@ -1,0 +1,26 @@
+======================================================================
+[P24] View IP set IP 192.168.0.20 subnet 255.255.255.128
+======================================================================
+QUESTION:
+View the IP address of your machine, set the new IP address as 192.168.0.20 and subnet as 255.255.255.128 and show the result.
+
+COMMAND SUMMARY:
+  ip addr | ifconfig netmask
+
+STEPS TO MAKE:
+  Step 1: View current IP
+      $ ip addr show
+
+  Step 2: Set new IP (255.255.255.128 = /25)
+      $ ifconfig ens33 192.168.0.20 netmask 255.255.255.128 up
+        # OR
+      $ ip addr add 192.168.0.20/25 dev ens33
+
+  Step 3: Show result
+      $ ifconfig ens33
+
+ALL COMMANDS (copy-paste):
+  ip addr show
+  ifconfig ens33 192.168.0.20 netmask 255.255.255.128 up
+  ip addr add 192.168.0.20/25 dev ens33
+  ifconfig ens33

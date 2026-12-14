@@ -1,0 +1,29 @@
+======================================================================
+[O13] Create user uid 7600 secondary group TMVStudents comment TMVUser set password
+======================================================================
+QUESTION:
+Create a user with your name, set uid as 7600, secondary group as TMVStudents, comment as TMVUser. Set the password. (Dec 2016)
+
+COMMAND SUMMARY:
+  groupadd | useradd -u -G -c | passwd
+
+STEPS TO MAKE:
+  Step 1: Create group
+      $ groupadd TMVStudents
+
+  Step 2: Create user
+      $ useradd -u 7600 -G TMVStudents -c TMVUser yourname
+
+  Step 3: Set password
+      $ passwd yourname
+
+  Step 4: Show result
+      $ id yourname
+      $ grep yourname /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  groupadd TMVStudents
+  useradd -u 7600 -G TMVStudents -c TMVUser yourname
+  passwd yourname
+  id yourname
+  grep yourname /etc/passwd

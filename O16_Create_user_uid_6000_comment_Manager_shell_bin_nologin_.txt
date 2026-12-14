@@ -1,0 +1,27 @@
+======================================================================
+[O16] Create user uid 6000 comment Manager shell /bin/nologin password Xrt134@ffdr.123
+======================================================================
+QUESTION:
+Create user with your name, set uid as 6000, comment as Manager and shell as /bin/nologin. Set the password as Xrt134@ffdr.123. (Apr 2017)
+
+COMMAND SUMMARY:
+  useradd -u -c -s | chpasswd
+
+STEPS TO MAKE:
+  Step 1: Create user
+      $ useradd -u 6000 -c Manager -s /sbin/nologin yourname
+
+  Step 2: Set password
+      $ echo "yourname:Xrt134@ffdr.123" | chpasswd
+
+  Step 3: Show result and test
+      $ grep yourname /etc/passwd
+      $ su - yourname   # not available message
+
+ALL COMMANDS (copy-paste):
+  useradd -u 6000 -c Manager -s /sbin/nologin yourname
+  echo "yourname:Xrt134@ffdr.123" | chpasswd
+  grep yourname /etc/passwd
+  su - yourname   # not available message
+
+NOTE: Real path is /sbin/nologin. Check with: which nologin

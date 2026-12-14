@@ -1,0 +1,27 @@
+======================================================================
+[O22] Create three associated directories single command three files each chmod r--r--r--
+======================================================================
+QUESTION:
+Create three associated directories with single command. Create three files in each directory and change the permission of each file as r--r--r--. (Nov 2018)
+
+COMMAND SUMMARY:
+  mkdir -p | touch | chmod 444
+
+STEPS TO MAKE:
+  Step 1: Create nested directories
+      $ mkdir -p d1/d2/d3
+
+  Step 2: Create three files in each directory
+      $ touch d1/f{1..3} d1/d2/f{1..3} d1/d2/d3/f{1..3}
+
+  Step 3: Permission r--r--r-- = 444
+      $ chmod 444 d1/f* d1/d2/f* d1/d2/d3/f*
+
+  Step 4: Show result
+      $ ls -lR d1
+
+ALL COMMANDS (copy-paste):
+  mkdir -p d1/d2/d3
+  touch d1/f{1..3} d1/d2/f{1..3} d1/d2/d3/f{1..3}
+  chmod 444 d1/f* d1/d2/f* d1/d2/d3/f*
+  ls -lR d1

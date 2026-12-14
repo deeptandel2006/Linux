@@ -1,0 +1,25 @@
+======================================================================
+[O04] Create soft link and hard link of /etc/passwd
+======================================================================
+QUESTION:
+Create soft link and hard link for a file /etc/passwd and show the result. (May 2016)
+
+COMMAND SUMMARY:
+  ln -s | ln | ls -li
+
+STEPS TO MAKE:
+  Step 1: Soft link
+      $ ln -s /etc/passwd pass_soft
+
+  Step 2: Hard link
+      $ ln /etc/passwd pass_hard
+
+  Step 3: Show result with inode
+      $ ls -li /etc/passwd pass_soft pass_hard
+
+ALL COMMANDS (copy-paste):
+  ln -s /etc/passwd pass_soft
+  ln /etc/passwd pass_hard
+  ls -li /etc/passwd pass_soft pass_hard
+
+NOTE: Hard link needs the same filesystem as /etc. Run in a directory like /etc or /root if you get a cross-device error.

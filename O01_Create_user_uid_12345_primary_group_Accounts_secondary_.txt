@@ -1,0 +1,35 @@
+======================================================================
+[O01] Create user uid 12345 primary group Accounts secondary Manager blank password
+======================================================================
+QUESTION:
+Create a user with your name, comment as your sir name, uid as 12345, primary group as Accounts & secondary group as Manager. Set password as blank. Test user login. (May 2016)
+
+COMMAND SUMMARY:
+  groupadd | useradd -u -c -g -G | passwd -d | su -
+
+STEPS TO MAKE:
+  Step 1: Create groups
+      $ groupadd Accounts
+      $ groupadd Manager
+
+  Step 2: Create user
+      $ useradd -u 12345 -c "surname" -g Accounts -G Manager yourname
+
+  Step 3: Blank password
+      $ passwd -d yourname
+
+  Step 4: Test login and show
+      $ su - yourname
+      $ id
+      $ exit
+      $ grep yourname /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  groupadd Accounts
+  groupadd Manager
+  useradd -u 12345 -c "surname" -g Accounts -G Manager yourname
+  passwd -d yourname
+  su - yourname
+  id
+  exit
+  grep yourname /etc/passwd

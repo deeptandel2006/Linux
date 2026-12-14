@@ -1,0 +1,21 @@
+======================================================================
+[D03] Sort /etc/passwd with : separator by column 3 save to password file
+======================================================================
+QUESTION:
+Sort the file /etc/passwd using ":" as a separator, sort by column number 3, and save the output to the password file.
+
+COMMAND SUMMARY:
+  sort -t: -k3 -n > password
+
+STEPS TO MAKE:
+  Step 1: Sort (-t separator, -k3 column 3, -n numeric)
+      $ sort -t: -k3 -n /etc/passwd > password
+
+  Step 2: Show result
+      $ cat password
+
+ALL COMMANDS (copy-paste):
+  sort -t: -k3 -n /etc/passwd > password
+  cat password
+
+NOTE: Output file is literally named 'password' as in the question.

@@ -1,0 +1,27 @@
+======================================================================
+[O09] Create group Sales / CEO create directory change group ownership
+======================================================================
+QUESTION:
+Create a group as Sales (or CEO). Create one directory. Change the group ownership of the directory to Sales group. (May 2016, Dec 2016)
+
+COMMAND SUMMARY:
+  groupadd | mkdir | chgrp | ls -ld
+
+STEPS TO MAKE:
+  Step 1: Create group
+      $ groupadd Sales
+
+  Step 2: Create directory
+      $ mkdir salesdir
+
+  Step 3: Change group
+      $ chgrp Sales salesdir
+
+  Step 4: Show result
+      $ ls -ld salesdir
+
+ALL COMMANDS (copy-paste):
+  groupadd Sales
+  mkdir salesdir
+  chgrp Sales salesdir
+  ls -ld salesdir

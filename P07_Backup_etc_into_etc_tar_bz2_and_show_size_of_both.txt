@@ -1,0 +1,23 @@
+======================================================================
+[P07] Backup /etc into etc.tar.bz2 and show size of both
+======================================================================
+QUESTION:
+Take the backup of /etc directory using tar command into a file etc.tar.bz2. Show the size of both /etc and etc.tar.bz2 file.
+
+COMMAND SUMMARY:
+  tar -cvjf | du -sh
+
+STEPS TO MAKE:
+  Step 1: Create bzip2 backup (j = bzip2)
+      $ tar -cvjf etc.tar.bz2 /etc
+
+  Step 2: Show size of both
+      $ du -sh /etc
+      $ du -h etc.tar.bz2
+      $ ls -lh etc.tar.bz2
+
+ALL COMMANDS (copy-paste):
+  tar -cvjf etc.tar.bz2 /etc
+  du -sh /etc
+  du -h etc.tar.bz2
+  ls -lh etc.tar.bz2

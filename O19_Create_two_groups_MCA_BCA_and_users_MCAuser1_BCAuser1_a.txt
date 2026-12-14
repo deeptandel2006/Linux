@@ -1,0 +1,39 @@
+======================================================================
+[O19] Create two groups MCA BCA and users MCAuser1 BCAuser1 add as members respectively
+======================================================================
+QUESTION:
+Create two groups MCA and BCA. Create two users MCAuser1 and BCAuser1, set password to these users and add these users as members of MCA and BCA groups respectively. (Nov 2018)
+
+COMMAND SUMMARY:
+  groupadd | useradd | passwd | usermod -aG
+
+STEPS TO MAKE:
+  Step 1: Create groups
+      $ groupadd MCA
+      $ groupadd BCA
+
+  Step 2: Create users and passwords
+      $ useradd MCAuser1
+      $ useradd BCAuser1
+      $ passwd MCAuser1
+      $ passwd BCAuser1
+
+  Step 3: Add respectively
+      $ usermod -aG MCA MCAuser1
+      $ usermod -aG BCA BCAuser1
+
+  Step 4: Show result
+      $ id MCAuser1
+      $ id BCAuser1
+
+ALL COMMANDS (copy-paste):
+  groupadd MCA
+  groupadd BCA
+  useradd MCAuser1
+  useradd BCAuser1
+  passwd MCAuser1
+  passwd BCAuser1
+  usermod -aG MCA MCAuser1
+  usermod -aG BCA BCAuser1
+  id MCAuser1
+  id BCAuser1

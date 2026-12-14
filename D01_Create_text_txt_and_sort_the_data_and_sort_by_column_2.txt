@@ -1,0 +1,36 @@
+======================================================================
+[D01] Create text.txt and sort the data and sort by column 2
+======================================================================
+QUESTION:
+Create a file text.txt with data (hij klm lkj / kle ble mnb / abc cde poi / qaz wsx edc). Sort the data inside the file text.txt. Sort the file text.txt by column no 2.
+
+COMMAND SUMMARY:
+  cat > | sort | sort -k2
+
+STEPS TO MAKE:
+  Step 1: Create the file
+      $ cat > text.txt
+      $ hij klm lkj
+      $ kle ble mnb
+      $ abc cde poi
+      $ qaz wsx edc
+        (Ctrl+D)
+
+  Step 2: Sort whole lines
+      $ sort text.txt
+        # save back: sort text.txt -o text.txt
+
+  Step 3: Sort by column (field) 2
+      $ sort -k2 text.txt
+        # only field 2: sort -k2,2 text.txt
+
+ALL COMMANDS (copy-paste):
+  cat > text.txt
+  hij klm lkj
+  kle ble mnb
+  abc cde poi
+  qaz wsx edc
+  sort text.txt
+  sort -k2 text.txt
+
+NOTE: Expected sort by column 2: kle ble mnb, abc cde poi, hij klm lkj, qaz wsx edc.

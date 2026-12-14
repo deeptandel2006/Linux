@@ -1,0 +1,38 @@
+======================================================================
+[P17] Create user uid PRN last 4 digits shell nologin password Bca@12# then bash
+======================================================================
+QUESTION:
+Create a user with user id as your name and uid as last four digit of your PRN no. set shell as /bin/nologin and set a password as Bca@12#. Check the user login and set shell as /bin/bash.
+
+COMMAND SUMMARY:
+  useradd -u -s nologin | passwd | su - | usermod -s
+
+STEPS TO MAKE:
+  Step 1: Create user (example PRN last four digits = 4567)
+      $ useradd -u 4567 -s /sbin/nologin yourname
+
+  Step 2: Set password
+      $ echo "yourname:Bca@12#" | chpasswd
+
+  Step 3: Check login (should be refused)
+      $ su - yourname
+        # prints: This account is currently not available.
+
+  Step 4: Change shell to bash
+      $ usermod -s /bin/bash yourname
+
+  Step 5: Check login again (works now)
+      $ su - yourname
+      $ exit
+      $ grep yourname /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  useradd -u 4567 -s /sbin/nologin yourname
+  echo "yourname:Bca@12#" | chpasswd
+  su - yourname
+  usermod -s /bin/bash yourname
+  su - yourname
+  exit
+  grep yourname /etc/passwd
+
+NOTE: The real file is /sbin/nologin (on many systems /usr/sbin/nologin). The question says /bin/nologin - check with: which nologin

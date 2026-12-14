@@ -1,0 +1,25 @@
+======================================================================
+[P12] Create /bootbackup copy /boot and compare size
+======================================================================
+QUESTION:
+Create directory as /bootbackup. Copy entire /boot directory into this directory. Compare the size of both directories.
+
+COMMAND SUMMARY:
+  mkdir | cp -rv | du -sh
+
+STEPS TO MAKE:
+  Step 1: Create directory
+      $ mkdir /bootbackup
+
+  Step 2: Copy whole /boot
+      $ cp -rv /boot/* /bootbackup/
+
+  Step 3: Compare sizes
+      $ du -sh /boot
+      $ du -sh /bootbackup
+
+ALL COMMANDS (copy-paste):
+  mkdir /bootbackup
+  cp -rv /boot/* /bootbackup/
+  du -sh /boot
+  du -sh /bootbackup

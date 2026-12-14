@@ -1,0 +1,35 @@
+======================================================================
+[O24] Create user nologin shell with PRN uid check login then change shell to bash
+======================================================================
+QUESTION:
+Create user with your name and uid as last four digits of your PRN no. Set shell as /bin/nologin and set the password. Check the user login. Then change the shell as /bin/bash. (Nov 2018, Apr 2024)
+
+COMMAND SUMMARY:
+  useradd -u -s | chpasswd | su - | usermod -s
+
+STEPS TO MAKE:
+  Step 1: Create user (example PRN last 4 = 4567)
+      $ useradd -u 4567 -s /sbin/nologin yourname
+
+  Step 2: Set password
+      $ passwd yourname
+
+  Step 3: Check login
+      $ su - yourname      # account not available
+
+  Step 4: Change shell
+      $ usermod -s /bin/bash yourname
+
+  Step 5: Check again
+      $ su - yourname
+      $ grep yourname /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  useradd -u 4567 -s /sbin/nologin yourname
+  passwd yourname
+  su - yourname      # account not available
+  usermod -s /bin/bash yourname
+  su - yourname
+  grep yourname /etc/passwd
+
+NOTE: Same as P17. Passwords in papers: 123#AbyT / 12AB3#AbyT / Bca@12#

@@ -1,0 +1,41 @@
+======================================================================
+[O06] Create three groups three users add users to three groups respectively
+======================================================================
+QUESTION:
+Create three groups and three users and add these three users as member of three groups respectively. (May 2016)
+
+COMMAND SUMMARY:
+  groupadd | useradd | usermod -aG
+
+STEPS TO MAKE:
+  Step 1: Create groups
+      $ groupadd group1
+      $ groupadd group2
+      $ groupadd group3
+
+  Step 2: Create users
+      $ useradd user1
+      $ useradd user2
+      $ useradd user3
+
+  Step 3: Add respectively
+      $ usermod -aG group1 user1
+      $ usermod -aG group2 user2
+      $ usermod -aG group3 user3
+
+  Step 4: Show result
+      $ id user1 user2 user3
+      $ tail -3 /etc/group
+
+ALL COMMANDS (copy-paste):
+  groupadd group1
+  groupadd group2
+  groupadd group3
+  useradd user1
+  useradd user2
+  useradd user3
+  usermod -aG group1 user1
+  usermod -aG group2 user2
+  usermod -aG group3 user3
+  id user1 user2 user3
+  tail -3 /etc/group

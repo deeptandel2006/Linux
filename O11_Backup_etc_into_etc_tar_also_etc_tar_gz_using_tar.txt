@@ -1,0 +1,23 @@
+======================================================================
+[O11] Backup /etc into etc.tar (also etc.tar.gz) using tar
+======================================================================
+QUESTION:
+Take the backup of /etc directory using tar command in etc.tar file (or etc.tar.gz). (Dec 2016, Apr 2017)
+
+COMMAND SUMMARY:
+  tar -cvf / tar -cvzf
+
+STEPS TO MAKE:
+  Step 1: Plain tar
+      $ tar -cvf etc.tar /etc
+
+  Step 2: gzip version
+      $ tar -cvzf etc.tar.gz /etc
+
+  Step 3: Show result
+      $ ls -lh etc.tar etc.tar.gz
+
+ALL COMMANDS (copy-paste):
+  tar -cvf etc.tar /etc
+  tar -cvzf etc.tar.gz /etc
+  ls -lh etc.tar etc.tar.gz

@@ -1,0 +1,29 @@
+======================================================================
+[P19] Create four files with single command and move to /data
+======================================================================
+QUESTION:
+Create four files with single command. Create one directory as /data and move all the files to this directory.
+
+COMMAND SUMMARY:
+  touch | mkdir | mv | ls
+
+STEPS TO MAKE:
+  Step 1: Create four files at once
+      $ touch file1 file2 file3 file4
+        # or: touch file{1..4}
+
+  Step 2: Create directory
+      $ mkdir /data
+
+  Step 3: Move all files
+      $ mv file1 file2 file3 file4 /data/
+        # or: mv file{1..4} /data/
+
+  Step 4: Show result
+      $ ls -l /data
+
+ALL COMMANDS (copy-paste):
+  touch file1 file2 file3 file4
+  mkdir /data
+  mv file1 file2 file3 file4 /data/
+  ls -l /data

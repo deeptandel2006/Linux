@@ -1,0 +1,1865 @@
+======================================================================
+[P01] Create user BCA@123 TMVStudent bash show passwd
+======================================================================
+QUESTION:
+Create a user with your name and set password as BCA@123, comment as TMVStudent and shell as /bin/bash. Show the result by displaying the contents of /etc/passwd file.
+
+COMMAND SUMMARY:
+  useradd -c -s | passwd / chpasswd | cat /etc/passwd
+
+STEPS TO MAKE:
+  Step 1: Become root
+      $ su -
+        # or: sudo -i
+
+  Step 2: Create the user with comment and shell
+      $ useradd -c "TMVStudent" -s /bin/bash yourname
+
+  Step 3: Set the password BCA@123
+      $ passwd yourname
+        # type BCA@123 twice
+        # OR in one line:
+      $ echo "yourname:BCA@123" | chpasswd
+
+  Step 4: Show the result
+      $ cat /etc/passwd
+      $ grep yourname /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  su -
+  useradd -c "TMVStudent" -s /bin/bash yourname
+  passwd yourname
+  echo "yourname:BCA@123" | chpasswd
+  cat /etc/passwd
+  grep yourname /etc/passwd
+
+NOTE: Replace yourname with your real name (lowercase).
+
+======================================================================
+[P02] Create user and file1000 change owner and group apache
+======================================================================
+QUESTION:
+Create a user with your name and create a file as file1000, change the ownership of the file for your username and group ownership for group apache and show the result.
+
+COMMAND SUMMARY:
+  useradd | touch | chown user:group | ls -l
+
+STEPS TO MAKE:
+  Step 1: Create the user
+      $ useradd yourname
+
+  Step 2: Create group apache if it does not exist
+      $ getent group apache || groupadd apache
+
+  Step 3: Create the file
+      $ touch file1000
+
+  Step 4: Change owner and group in one command
+      $ chown yourname:apache file1000
+
+  Step 5: Show the result
+      $ ls -l file1000
+
+ALL COMMANDS (copy-paste):
+  useradd yourname
+  getent group apache || groupadd apache
+  touch file1000
+  chown yourname:apache file1000
+  ls -l file1000
+
+NOTE: Alternative: chown yourname file1000 ; chgrp apache file1000
+
+======================================================================
+[P03] Backup /home using tar and show size with du
+======================================================================
+QUESTION:
+Take the backup of /home directory using tar command. Show the size of the backup file in human readable format using du command.
+
+COMMAND SUMMARY:
+  tar -cvzf | du -h
+
+STEPS TO MAKE:
+  Step 1: Create the compressed backup
+      $ tar -cvzf home_backup.tar.gz /home
+
+  Step 2: Show size in human readable format
+      $ du -h home_backup.tar.gz
+      $ ls -lh home_backup.tar.gz
+
+ALL COMMANDS (copy-paste):
+  tar -cvzf home_backup.tar.gz /home
+  du -h home_backup.tar.gz
+  ls -lh home_backup.tar.gz
+
+NOTE: Options: c=create v=verbose z=gzip f=file name. For plain tar use: tar -cvf home_backup.tar /home
+
+======================================================================
+[P04] Schedule a job Hello 16:30 on 30th June (at command)
+======================================================================
+QUESTION:
+Schedule a job to display "Hello" message at 16:30 PM on 30th June.
+
+COMMAND SUMMARY:
+  systemctl start atd | at | atq | atrm
+
+STEPS TO MAKE:
+  Step 1: Make sure the at daemon is running
+      $ systemctl start atd
+      $ systemctl status atd
+
+  Step 2: Find your terminal name (to print the message there)
+      $ tty
+
+  Step 3: Schedule the job
+      $ at 16:30 June 30
+      $ at> echo "Hello" > /dev/pts/0
+      $ at> (press Ctrl+D)
+
+  Step 4: One-line alternative
+      $ echo 'echo Hello > /dev/pts/0' | at 16:30 Jun 30
+
+  Step 5: List scheduled jobs (show the result)
+      $ atq
+
+  Step 6: Remove a job if needed
+      $ atrm JOB_NUMBER
+
+ALL COMMANDS (copy-paste):
+  systemctl start atd
+  systemctl status atd
+  tty
+  at 16:30 June 30
+  echo 'echo Hello > /dev/pts/0' | at 16:30 Jun 30
+  atq
+  atrm JOB_NUMBER
+
+NOTE: Use the tty value from step 2 instead of /dev/pts/0. If at is missing: yum install at  /  apt install at
+
+======================================================================
+[P05] View IP save in IPAddress file then set IP 192.16.10.115
+======================================================================
+QUESTION:
+First view an IP address of your PC, save the output in a file IPAddress and then set an IP address as 192.16.10.115 with appropriate net mask and show the IP address is set.
+
+COMMAND SUMMARY:
+  ifconfig / ip addr | redirect > | ifconfig netmask
+
+STEPS TO MAKE:
+  Step 1: Find interface name (ens33, eth0, enp0s3 ...)
+      $ ip addr show
+
+  Step 2: View IP and save to file
+      $ ifconfig > IPAddress
+        # or: ip addr show > IPAddress
+      $ cat IPAddress
+
+  Step 3: Set new IP (192.16.x.x is Class C so mask is 255.255.255.0)
+      $ ifconfig ens33 192.16.10.115 netmask 255.255.255.0 up
+        # OR modern way:
+      $ ip addr add 192.16.10.115/24 dev ens33
+
+  Step 4: Show the result
+      $ ifconfig ens33
+      $ ip addr show ens33
+
+ALL COMMANDS (copy-paste):
+  ip addr show
+  ifconfig > IPAddress
+  cat IPAddress
+  ifconfig ens33 192.16.10.115 netmask 255.255.255.0 up
+  ip addr add 192.16.10.115/24 dev ens33
+  ifconfig ens33
+  ip addr show ens33
+
+NOTE: Replace ens33 with your interface. If ifconfig is missing: yum install net-tools. This change is temporary (lost on reboot).
+
+======================================================================
+[P06] Create NewUser UID 12345 password RedHatTop@321 tcsh shell
+======================================================================
+QUESTION:
+Create user with name NewUser and set UID as 12345 and password as RedHatTop@321 and shell as tcsh shell.
+
+COMMAND SUMMARY:
+  useradd -u -s | passwd | /etc/shells
+
+STEPS TO MAKE:
+  Step 1: Check tcsh is installed (install if not)
+      $ cat /etc/shells
+      $ yum install tcsh   # or: apt install tcsh
+
+  Step 2: Create user with UID and shell
+      $ useradd -u 12345 -s /bin/tcsh NewUser
+
+  Step 3: Set password
+      $ echo "NewUser:RedHatTop@321" | chpasswd
+
+  Step 4: Show the result
+      $ grep NewUser /etc/passwd
+      $ id NewUser
+
+ALL COMMANDS (copy-paste):
+  cat /etc/shells
+  yum install tcsh   # or: apt install tcsh
+  useradd -u 12345 -s /bin/tcsh NewUser
+  echo "NewUser:RedHatTop@321" | chpasswd
+  grep NewUser /etc/passwd
+  id NewUser
+
+======================================================================
+[P07] Backup /etc into etc.tar.bz2 and show size of both
+======================================================================
+QUESTION:
+Take the backup of /etc directory using tar command into a file etc.tar.bz2. Show the size of both /etc and etc.tar.bz2 file.
+
+COMMAND SUMMARY:
+  tar -cvjf | du -sh
+
+STEPS TO MAKE:
+  Step 1: Create bzip2 backup (j = bzip2)
+      $ tar -cvjf etc.tar.bz2 /etc
+
+  Step 2: Show size of both
+      $ du -sh /etc
+      $ du -h etc.tar.bz2
+      $ ls -lh etc.tar.bz2
+
+ALL COMMANDS (copy-paste):
+  tar -cvjf etc.tar.bz2 /etc
+  du -sh /etc
+  du -h etc.tar.bz2
+  ls -lh etc.tar.bz2
+
+======================================================================
+[P08] Create /Storage1/Storage2/Storage3 with single command and tree
+======================================================================
+QUESTION:
+Create associated directory structure as /Storage1/Storage2/Storage3 with single command, also display the execution of the command and show the output using tree command.
+
+COMMAND SUMMARY:
+  mkdir -pv | tree
+
+STEPS TO MAKE:
+  Step 1: Create nested dirs (-p parents, -v show execution)
+      $ mkdir -pv /Storage1/Storage2/Storage3
+
+  Step 2: Install tree if missing
+      $ yum install tree   # or: apt install tree
+
+  Step 3: Show structure
+      $ tree /Storage1
+
+ALL COMMANDS (copy-paste):
+  mkdir -pv /Storage1/Storage2/Storage3
+  yum install tree   # or: apt install tree
+  tree /Storage1
+
+======================================================================
+[P09] Create directory, create files with cat, backup with tar
+======================================================================
+QUESTION:
+Create one directory, create files in it using cat command, take the backup of this directory using tar command.
+
+COMMAND SUMMARY:
+  mkdir | cat > file | tar -cvf
+
+STEPS TO MAKE:
+  Step 1: Create directory
+      $ mkdir mydir
+
+  Step 2: Create files using cat (type text, then Ctrl+D)
+      $ cat > mydir/file1.txt
+      $ Hello this is file1
+        (Ctrl+D)
+      $ cat > mydir/file2.txt
+      $ This is file2
+        (Ctrl+D)
+
+  Step 3: Backup the directory
+      $ tar -cvf mydir.tar mydir
+
+  Step 4: Verify contents of the backup
+      $ tar -tvf mydir.tar
+
+ALL COMMANDS (copy-paste):
+  mkdir mydir
+  cat > mydir/file1.txt
+  Hello this is file1
+  cat > mydir/file2.txt
+  This is file2
+  tar -cvf mydir.tar mydir
+  tar -tvf mydir.tar
+
+======================================================================
+[P10] Set run level 3 reboot then change to run level 5 (X11)
+======================================================================
+QUESTION:
+Set the run level of your system to 3 then test it by rebooting it and then again change it to X11 i.e. run level 5.
+
+COMMAND SUMMARY:
+  systemctl set-default | reboot | runlevel
+
+STEPS TO MAKE:
+  Step 1: Check current run level
+      $ runlevel
+      $ systemctl get-default
+
+  Step 2: Set run level 3 (multi-user, text mode)
+      $ systemctl set-default multi-user.target
+
+  Step 3: Reboot and test
+      $ reboot
+        # after login:
+      $ runlevel      # should show N 3
+
+  Step 4: Change back to run level 5 (X11 / GUI)
+      $ systemctl set-default graphical.target
+      $ reboot
+      $ runlevel      # should show N 5
+
+ALL COMMANDS (copy-paste):
+  runlevel
+  systemctl get-default
+  systemctl set-default multi-user.target
+  reboot
+  runlevel      # should show N 3
+  systemctl set-default graphical.target
+  reboot
+  runlevel      # should show N 5
+
+NOTE: Old systems (RHEL 5/6): edit /etc/inittab and change id:5:initdefault: to id:3:initdefault: then reboot. Quick switch without reboot: init 3 / init 5  (or systemctl isolate multi-user.target).
+
+======================================================================
+[P11] Create three files with touch and chmod rw-r--r-- numeric
+======================================================================
+QUESTION:
+Create three files at a time using touch command. Change the permissions of these files as rw-r--r-- using numeric method.
+
+COMMAND SUMMARY:
+  touch | chmod 644 | ls -l
+
+STEPS TO MAKE:
+  Step 1: Create 3 files at once
+      $ touch f1 f2 f3
+
+  Step 2: Set rw-r--r-- (6=rw-, 4=r--, 4=r--) = 644
+      $ chmod 644 f1 f2 f3
+
+  Step 3: Show result
+      $ ls -l f1 f2 f3
+
+ALL COMMANDS (copy-paste):
+  touch f1 f2 f3
+  chmod 644 f1 f2 f3
+  ls -l f1 f2 f3
+
+======================================================================
+[P12] Create /bootbackup copy /boot and compare size
+======================================================================
+QUESTION:
+Create directory as /bootbackup. Copy entire /boot directory into this directory. Compare the size of both directories.
+
+COMMAND SUMMARY:
+  mkdir | cp -rv | du -sh
+
+STEPS TO MAKE:
+  Step 1: Create directory
+      $ mkdir /bootbackup
+
+  Step 2: Copy whole /boot
+      $ cp -rv /boot/* /bootbackup/
+
+  Step 3: Compare sizes
+      $ du -sh /boot
+      $ du -sh /bootbackup
+
+ALL COMMANDS (copy-paste):
+  mkdir /bootbackup
+  cp -rv /boot/* /bootbackup/
+  du -sh /boot
+  du -sh /bootbackup
+
+======================================================================
+[P13] Create user uid 2345 comment student primary group lab secondary compsci
+======================================================================
+QUESTION:
+Create a user with your name and set uid as 2345, comment as student. Primary group as lab and secondary group as compsci. Set the password as Password@123#.
+
+COMMAND SUMMARY:
+  groupadd | useradd -u -c -g -G | passwd
+
+STEPS TO MAKE:
+  Step 1: Create both groups
+      $ groupadd lab
+      $ groupadd compsci
+
+  Step 2: Create user (-g primary, -G secondary)
+      $ useradd -u 2345 -c student -g lab -G compsci yourname
+
+  Step 3: Set password
+      $ echo "yourname:Password@123#" | chpasswd
+
+  Step 4: Show result
+      $ id yourname
+      $ grep yourname /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  groupadd lab
+  groupadd compsci
+  useradd -u 2345 -c student -g lab -G compsci yourname
+  echo "yourname:Password@123#" | chpasswd
+  id yourname
+  grep yourname /etc/passwd
+
+======================================================================
+[P14] Soft link and hard link of /bin/bash on desktop compare size inode
+======================================================================
+QUESTION:
+Create a soft link and hard link of /bin/bash file on the desktop and show the result. Compare the sizes of original file, soft link and hard link. Display inode numbers also.
+
+COMMAND SUMMARY:
+  ln -s | ln | ls -li | stat
+
+STEPS TO MAKE:
+  Step 1: Go to desktop
+      $ cd ~/Desktop
+
+  Step 2: Create soft (symbolic) link
+      $ ln -s /bin/bash softlink_bash
+
+  Step 3: Create hard link
+      $ ln /bin/bash hardlink_bash
+
+  Step 4: Show result with inode numbers (-i) and sizes
+      $ ls -li /bin/bash softlink_bash hardlink_bash
+
+  Step 5: Compare sizes in readable form
+      $ ls -lh /bin/bash softlink_bash hardlink_bash
+      $ stat /bin/bash
+
+ALL COMMANDS (copy-paste):
+  cd ~/Desktop
+  ln -s /bin/bash softlink_bash
+  ln /bin/bash hardlink_bash
+  ls -li /bin/bash softlink_bash hardlink_bash
+  ls -lh /bin/bash softlink_bash hardlink_bash
+  stat /bin/bash
+
+NOTE: Soft link has its own inode and a tiny size (length of the path). Hard link has the SAME inode and SAME size as the original. If hard link fails with 'Invalid cross-device link', Desktop is on another filesystem: run as root and use a path on the same filesystem, or on modern systems where /bin -> /usr/bin use: ln /usr/bin/bash hardlink_bash
+
+======================================================================
+[P15] Create user uid 4000 blank password comment manager test login
+======================================================================
+QUESTION:
+Create a user with uid 4000, set blank password, comment as manager, test the user login and show the result.
+
+COMMAND SUMMARY:
+  useradd -u -c | passwd -d | su - | grep
+
+STEPS TO MAKE:
+  Step 1: Create user
+      $ useradd -u 4000 -c manager user4000
+
+  Step 2: Set blank (empty) password
+      $ passwd -d user4000
+
+  Step 3: Test login
+      $ su - user4000
+      $ whoami
+      $ exit
+        # or from another user: su - user4000 (no password asked)
+
+  Step 4: Show result
+      $ grep user4000 /etc/passwd
+      $ id user4000
+
+ALL COMMANDS (copy-paste):
+  useradd -u 4000 -c manager user4000
+  passwd -d user4000
+  su - user4000
+  whoami
+  exit
+  grep user4000 /etc/passwd
+  id user4000
+
+NOTE: Some systems block blank-password logins for remote access; local su works.
+
+======================================================================
+[P16] View IP set new IP 192.168.30.30 subnet 255.255.255.0
+======================================================================
+QUESTION:
+View the IP address of your machine, set the new IP address as 192.168.30.30 and subnet as 255.255.255.0 and show the result.
+
+COMMAND SUMMARY:
+  ip addr | ifconfig netmask
+
+STEPS TO MAKE:
+  Step 1: View current IP
+      $ ip addr show
+      $ ifconfig
+
+  Step 2: Set new IP and subnet
+      $ ifconfig ens33 192.168.30.30 netmask 255.255.255.0 up
+        # OR
+      $ ip addr add 192.168.30.30/24 dev ens33
+
+  Step 3: Show result
+      $ ifconfig ens33
+
+ALL COMMANDS (copy-paste):
+  ip addr show
+  ifconfig
+  ifconfig ens33 192.168.30.30 netmask 255.255.255.0 up
+  ip addr add 192.168.30.30/24 dev ens33
+  ifconfig ens33
+
+NOTE: Replace ens33 with your interface name. 255.255.255.0 = /24
+
+======================================================================
+[P17] Create user uid PRN last 4 digits shell nologin password Bca@12# then bash
+======================================================================
+QUESTION:
+Create a user with user id as your name and uid as last four digit of your PRN no. set shell as /bin/nologin and set a password as Bca@12#. Check the user login and set shell as /bin/bash.
+
+COMMAND SUMMARY:
+  useradd -u -s nologin | passwd | su - | usermod -s
+
+STEPS TO MAKE:
+  Step 1: Create user (example PRN last four digits = 4567)
+      $ useradd -u 4567 -s /sbin/nologin yourname
+
+  Step 2: Set password
+      $ echo "yourname:Bca@12#" | chpasswd
+
+  Step 3: Check login (should be refused)
+      $ su - yourname
+        # prints: This account is currently not available.
+
+  Step 4: Change shell to bash
+      $ usermod -s /bin/bash yourname
+
+  Step 5: Check login again (works now)
+      $ su - yourname
+      $ exit
+      $ grep yourname /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  useradd -u 4567 -s /sbin/nologin yourname
+  echo "yourname:Bca@12#" | chpasswd
+  su - yourname
+  usermod -s /bin/bash yourname
+  su - yourname
+  exit
+  grep yourname /etc/passwd
+
+NOTE: The real file is /sbin/nologin (on many systems /usr/sbin/nologin). The question says /bin/nologin - check with: which nologin
+
+======================================================================
+[P18] Create user admin1 and change group ownership of a directory to apache
+======================================================================
+QUESTION:
+Create a new user as admin1 and change the group ownership of a directory to apache group.
+
+COMMAND SUMMARY:
+  useradd | mkdir | chgrp | ls -ld
+
+STEPS TO MAKE:
+  Step 1: Create user
+      $ useradd admin1
+      $ passwd admin1
+
+  Step 2: Create apache group if missing and a directory
+      $ getent group apache || groupadd apache
+      $ mkdir mydir
+
+  Step 3: Change group ownership
+      $ chgrp apache mydir
+
+  Step 4: Show result
+      $ ls -ld mydir
+
+ALL COMMANDS (copy-paste):
+  useradd admin1
+  passwd admin1
+  getent group apache || groupadd apache
+  mkdir mydir
+  chgrp apache mydir
+  ls -ld mydir
+
+======================================================================
+[P19] Create four files with single command and move to /data
+======================================================================
+QUESTION:
+Create four files with single command. Create one directory as /data and move all the files to this directory.
+
+COMMAND SUMMARY:
+  touch | mkdir | mv | ls
+
+STEPS TO MAKE:
+  Step 1: Create four files at once
+      $ touch file1 file2 file3 file4
+        # or: touch file{1..4}
+
+  Step 2: Create directory
+      $ mkdir /data
+
+  Step 3: Move all files
+      $ mv file1 file2 file3 file4 /data/
+        # or: mv file{1..4} /data/
+
+  Step 4: Show result
+      $ ls -l /data
+
+ALL COMMANDS (copy-paste):
+  touch file1 file2 file3 file4
+  mkdir /data
+  mv file1 file2 file3 file4 /data/
+  ls -l /data
+
+======================================================================
+[P20] Create group TMV3000 create user set password add user to group
+======================================================================
+QUESTION:
+Create a group of TMV3000. Create one user with your name, set password. Add this user as a member of group TMV3000.
+
+COMMAND SUMMARY:
+  groupadd | useradd | passwd | usermod -aG
+
+STEPS TO MAKE:
+  Step 1: Create group
+      $ groupadd TMV3000
+
+  Step 2: Create user and password
+      $ useradd yourname
+      $ passwd yourname
+
+  Step 3: Add user to the group (-a append, -G group)
+      $ usermod -aG TMV3000 yourname
+        # or: gpasswd -a yourname TMV3000
+
+  Step 4: Show result
+      $ id yourname
+      $ grep TMV3000 /etc/group
+
+ALL COMMANDS (copy-paste):
+  groupadd TMV3000
+  useradd yourname
+  passwd yourname
+  usermod -aG TMV3000 yourname
+  id yourname
+  grep TMV3000 /etc/group
+
+NOTE: Same pattern for group TMV1000 / any group name in other papers.
+
+======================================================================
+[P21] Create /data/data1/data2 single command change group to apache
+======================================================================
+QUESTION:
+Create an associated directory structure as /data/data1/data2 with single command, change the group ownership of this directories to apache group and show the result.
+
+COMMAND SUMMARY:
+  mkdir -p | chgrp -R | ls -lR
+
+STEPS TO MAKE:
+  Step 1: Create nested directories
+      $ mkdir -p /data/data1/data2
+
+  Step 2: Create apache group if missing
+      $ getent group apache || groupadd apache
+
+  Step 3: Change group of all dirs (-R recursive)
+      $ chgrp -R apache /data
+
+  Step 4: Show result
+      $ ls -lR /data
+      $ ls -ld /data /data/data1 /data/data1/data2
+
+ALL COMMANDS (copy-paste):
+  mkdir -p /data/data1/data2
+  getent group apache || groupadd apache
+  chgrp -R apache /data
+  ls -lR /data
+  ls -ld /data /data/data1 /data/data1/data2
+
+NOTE: For /data/data1/data2/data3 (2017 paper) just add /data3 to the mkdir path.
+
+======================================================================
+[P22] Backup /boot into boot.tar.gz using tar
+======================================================================
+QUESTION:
+Take a backup of /boot directory using tar command in the file boot.tar.gz. Use appropriate option for tar command.
+
+COMMAND SUMMARY:
+  tar -cvzf
+
+STEPS TO MAKE:
+  Step 1: Create gzip backup
+      $ tar -cvzf boot.tar.gz /boot
+
+  Step 2: Show the result
+      $ ls -lh boot.tar.gz
+      $ tar -tzf boot.tar.gz | head
+
+ALL COMMANDS (copy-paste):
+  tar -cvzf boot.tar.gz /boot
+  ls -lh boot.tar.gz
+  tar -tzf boot.tar.gz | head
+
+NOTE: For boot.tar.bz2 use -cvjf instead of -cvzf.
+
+======================================================================
+[P23] Backup /home into home.tar.gz using tar
+======================================================================
+QUESTION:
+Take a backup of /home directory using tar command in the file home.tar.gz. Use appropriate option for tar command.
+
+COMMAND SUMMARY:
+  tar -cvzf
+
+STEPS TO MAKE:
+  Step 1: Create gzip backup
+      $ tar -cvzf home.tar.gz /home
+
+  Step 2: Show the result
+      $ ls -lh home.tar.gz
+      $ tar -tzf home.tar.gz | head
+
+ALL COMMANDS (copy-paste):
+  tar -cvzf home.tar.gz /home
+  ls -lh home.tar.gz
+  tar -tzf home.tar.gz | head
+
+======================================================================
+[P24] View IP set IP 192.168.0.20 subnet 255.255.255.128
+======================================================================
+QUESTION:
+View the IP address of your machine, set the new IP address as 192.168.0.20 and subnet as 255.255.255.128 and show the result.
+
+COMMAND SUMMARY:
+  ip addr | ifconfig netmask
+
+STEPS TO MAKE:
+  Step 1: View current IP
+      $ ip addr show
+
+  Step 2: Set new IP (255.255.255.128 = /25)
+      $ ifconfig ens33 192.168.0.20 netmask 255.255.255.128 up
+        # OR
+      $ ip addr add 192.168.0.20/25 dev ens33
+
+  Step 3: Show result
+      $ ifconfig ens33
+
+ALL COMMANDS (copy-paste):
+  ip addr show
+  ifconfig ens33 192.168.0.20 netmask 255.255.255.128 up
+  ip addr add 192.168.0.20/25 dev ens33
+  ifconfig ens33
+
+======================================================================
+[D01] Create text.txt and sort the data and sort by column 2
+======================================================================
+QUESTION:
+Create a file text.txt with data (hij klm lkj / kle ble mnb / abc cde poi / qaz wsx edc). Sort the data inside the file text.txt. Sort the file text.txt by column no 2.
+
+COMMAND SUMMARY:
+  cat > | sort | sort -k2
+
+STEPS TO MAKE:
+  Step 1: Create the file
+      $ cat > text.txt
+      $ hij klm lkj
+      $ kle ble mnb
+      $ abc cde poi
+      $ qaz wsx edc
+        (Ctrl+D)
+
+  Step 2: Sort whole lines
+      $ sort text.txt
+        # save back: sort text.txt -o text.txt
+
+  Step 3: Sort by column (field) 2
+      $ sort -k2 text.txt
+        # only field 2: sort -k2,2 text.txt
+
+ALL COMMANDS (copy-paste):
+  cat > text.txt
+  hij klm lkj
+  kle ble mnb
+  abc cde poi
+  qaz wsx edc
+  sort text.txt
+  sort -k2 text.txt
+
+NOTE: Expected sort by column 2: kle ble mnb, abc cde poi, hij klm lkj, qaz wsx edc.
+
+======================================================================
+[D02] Create group student set group password add 3 users
+======================================================================
+QUESTION:
+Create a group student, set the group password, and add the 3 users to this group. Show the result.
+
+COMMAND SUMMARY:
+  groupadd | gpasswd | useradd | gpasswd -a | getent group
+
+STEPS TO MAKE:
+  Step 1: Create group
+      $ groupadd student
+
+  Step 2: Set the group password
+      $ gpasswd student
+        # enter the password twice
+
+  Step 3: Create 3 users (skip if they exist)
+      $ useradd user1
+      $ useradd user2
+      $ useradd user3
+
+  Step 4: Add the 3 users to the group
+      $ gpasswd -a user1 student
+      $ gpasswd -a user2 student
+      $ gpasswd -a user3 student
+        # or: usermod -aG student user1
+
+  Step 5: Show result
+      $ getent group student
+      $ grep student /etc/group
+      $ id user1
+
+ALL COMMANDS (copy-paste):
+  groupadd student
+  gpasswd student
+  useradd user1
+  useradd user2
+  useradd user3
+  gpasswd -a user1 student
+  gpasswd -a user2 student
+  gpasswd -a user3 student
+  getent group student
+  grep student /etc/group
+  id user1
+
+======================================================================
+[D03] Sort /etc/passwd with : separator by column 3 save to password file
+======================================================================
+QUESTION:
+Sort the file /etc/passwd using ":" as a separator, sort by column number 3, and save the output to the password file.
+
+COMMAND SUMMARY:
+  sort -t: -k3 -n > password
+
+STEPS TO MAKE:
+  Step 1: Sort (-t separator, -k3 column 3, -n numeric)
+      $ sort -t: -k3 -n /etc/passwd > password
+
+  Step 2: Show result
+      $ cat password
+
+ALL COMMANDS (copy-paste):
+  sort -t: -k3 -n /etc/passwd > password
+  cat password
+
+NOTE: Output file is literally named 'password' as in the question.
+
+======================================================================
+[D04] Cut by bytes, cut with delimiter complement, head sort result.txt
+======================================================================
+QUESTION:
+Cut text.txt by byte numbers 1,5,9 and save the output. Cut using delimiter " " and the complement option, print the 2nd field. Read text.txt, filter first 3 lines, sort by field 1 and save to result.txt.
+
+COMMAND SUMMARY:
+  cut -b | cut -d --complement -f | head -3 | sort -k1
+
+STEPS TO MAKE:
+  Step 1: Create text.txt (same data as D01)
+      $ cat > text.txt
+      $ hij klm lkj
+      $ kle ble mnb
+      $ abc cde poi
+      $ qaz wsx edc
+        (Ctrl+D)
+
+  Step 2: Cut by byte numbers 1,5,9 and save
+      $ cut -b 1,5,9 text.txt > bytes.txt
+      $ cat bytes.txt
+
+  Step 3: Cut with delimiter space and complement (prints all fields EXCEPT the 2nd)
+      $ cut -d" " --complement -f2 text.txt
+
+  Step 4: If the 2nd field itself must be printed
+      $ cut -d" " -f2 text.txt
+
+  Step 5: First 3 lines, sort by field 1, save to result.txt
+      $ head -3 text.txt | sort -k1,1 > result.txt
+      $ cat result.txt
+
+ALL COMMANDS (copy-paste):
+  cat > text.txt
+  hij klm lkj
+  kle ble mnb
+  abc cde poi
+  qaz wsx edc
+  cut -b 1,5,9 text.txt > bytes.txt
+  cat bytes.txt
+  cut -d" " --complement -f2 text.txt
+  cut -d" " -f2 text.txt
+  head -3 text.txt | sort -k1,1 > result.txt
+  cat result.txt
+
+======================================================================
+[D05] Create file from /etc/passwd with username uid home shell sorted by uid
+======================================================================
+QUESTION:
+Create a file from /etc/passwd file, which will contain the following fields, 1) username 2) userid number (UID) 3) home directory and 4) login shell (File should be sorted by the userid number).
+
+COMMAND SUMMARY:
+  sort -t: -k3 -n | cut -d: -f1,3,6,7
+
+STEPS TO MAKE:
+  Step 1: Sort by UID then keep fields 1,3,6,7
+      $ sort -t: -k3 -n /etc/passwd | cut -d: -f1,3,6,7 > userinfo.txt
+
+  Step 2: Show result
+      $ cat userinfo.txt
+
+ALL COMMANDS (copy-paste):
+  sort -t: -k3 -n /etc/passwd | cut -d: -f1,3,6,7 > userinfo.txt
+  cat userinfo.txt
+
+NOTE: passwd fields: 1 name, 2 x, 3 UID, 4 GID, 5 comment, 6 home, 7 shell.
+
+======================================================================
+[D06] Create folder shared change group to mail set SGID create file
+======================================================================
+QUESTION:
+Create a folder name shared. Change the group of folder to mail. Create new file file1 in shared folder, set SGID to shared folder. Create new file inside shared folder. Show the result.
+
+COMMAND SUMMARY:
+  mkdir | chgrp | touch | chmod g+s | ls -l
+
+STEPS TO MAKE:
+  Step 1: Create folder
+      $ mkdir shared
+
+  Step 2: Change group to mail
+      $ chgrp mail shared
+
+  Step 3: Create file1 (BEFORE SGID)
+      $ touch shared/file1
+
+  Step 4: Set SGID on the folder
+      $ chmod g+s shared
+        # or numeric: chmod 2775 shared
+
+  Step 5: Create a new file (AFTER SGID)
+      $ touch shared/file2
+
+  Step 6: Show result
+      $ ls -ld shared
+      $ ls -l shared
+
+ALL COMMANDS (copy-paste):
+  mkdir shared
+  chgrp mail shared
+  touch shared/file1
+  chmod g+s shared
+  touch shared/file2
+  ls -ld shared
+  ls -l shared
+
+NOTE: Result: shared shows 's' in group execute (drwxrwsr-x). file2 inherits group 'mail', file1 keeps your old group.
+
+======================================================================
+[D07] Create user uid 5000 blank password comment manager shell bash
+======================================================================
+QUESTION:
+Create a user with uid 5000, set blank password, comment as manager, test the user login and show the result. Set shell /bin/bash. Show the result.
+
+COMMAND SUMMARY:
+  useradd -u -c -s | passwd -d | su -
+
+STEPS TO MAKE:
+  Step 1: Create user with shell
+      $ useradd -u 5000 -c manager -s /bin/bash user5000
+
+  Step 2: Blank password
+      $ passwd -d user5000
+
+  Step 3: Test login
+      $ su - user5000
+      $ whoami
+      $ exit
+
+  Step 4: Show result
+      $ grep user5000 /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  useradd -u 5000 -c manager -s /bin/bash user5000
+  passwd -d user5000
+  su - user5000
+  whoami
+  exit
+  grep user5000 /etc/passwd
+
+======================================================================
+[D08] Find files in /dev bigger than 1MB older than 10 days save data.txt
+======================================================================
+QUESTION:
+Find all files from the /dev folder that have a file size of more than 1 MB and were created more than 10 days ago. Save the output in data.txt file. Show the result.
+
+COMMAND SUMMARY:
+  find -size +1M -ctime +10 > data.txt
+
+STEPS TO MAKE:
+  Step 1: Find and save (errors hidden)
+      $ find /dev -size +1M -ctime +10 2>/dev/null > data.txt
+
+  Step 2: Show result
+      $ cat data.txt
+
+ALL COMMANDS (copy-paste):
+  find /dev -size +1M -ctime +10 2>/dev/null > data.txt
+  cat data.txt
+
+NOTE: /dev has few real big files so data.txt may be empty or small - that is normal. Use -type f to list only regular files.
+
+======================================================================
+[D09] Sort /etc/shadow by column 2 save to password file count lines
+======================================================================
+QUESTION:
+Sort the file /etc/shadow using ":" as a separator, sort by column number 2, and save the output to the password file. Count the lines in the password file.
+
+COMMAND SUMMARY:
+  sort -t: -k2 | wc -l
+
+STEPS TO MAKE:
+  Step 1: Become root (shadow is root-only)
+      $ su -
+
+  Step 2: Sort and save
+      $ sort -t: -k2 /etc/shadow > password
+
+  Step 3: Count lines
+      $ wc -l password
+
+  Step 4: Show content
+      $ cat password
+
+ALL COMMANDS (copy-paste):
+  su -
+  sort -t: -k2 /etc/shadow > password
+  wc -l password
+  cat password
+
+======================================================================
+[D10] Create user bca_2025 group cybersecurity add users set group password rename group
+======================================================================
+QUESTION:
+Create a user with user id bca_2025, create a group cybersecurity, add the user bca_2025 & bca_2024 to group cybersecurity. Set the group password and show the result. Rename the group cybersecurity to cybersecurity_25.
+
+COMMAND SUMMARY:
+  useradd | groupadd | usermod -aG | gpasswd | groupmod -n
+
+STEPS TO MAKE:
+  Step 1: Create the users
+      $ useradd bca_2025
+      $ useradd bca_2024     # skip if already exists
+
+  Step 2: Create group
+      $ groupadd cybersecurity
+
+  Step 3: Add both users
+      $ usermod -aG cybersecurity bca_2025
+      $ usermod -aG cybersecurity bca_2024
+
+  Step 4: Set group password
+      $ gpasswd cybersecurity
+
+  Step 5: Show result
+      $ getent group cybersecurity
+
+  Step 6: Rename the group
+      $ groupmod -n cybersecurity_25 cybersecurity
+      $ getent group cybersecurity_25
+
+ALL COMMANDS (copy-paste):
+  useradd bca_2025
+  useradd bca_2024     # skip if already exists
+  groupadd cybersecurity
+  usermod -aG cybersecurity bca_2025
+  usermod -aG cybersecurity bca_2024
+  gpasswd cybersecurity
+  getent group cybersecurity
+  groupmod -n cybersecurity_25 cybersecurity
+  getent group cybersecurity_25
+
+======================================================================
+[O01] Create user uid 12345 primary group Accounts secondary Manager blank password
+======================================================================
+QUESTION:
+Create a user with your name, comment as your sir name, uid as 12345, primary group as Accounts & secondary group as Manager. Set password as blank. Test user login. (May 2016)
+
+COMMAND SUMMARY:
+  groupadd | useradd -u -c -g -G | passwd -d | su -
+
+STEPS TO MAKE:
+  Step 1: Create groups
+      $ groupadd Accounts
+      $ groupadd Manager
+
+  Step 2: Create user
+      $ useradd -u 12345 -c "surname" -g Accounts -G Manager yourname
+
+  Step 3: Blank password
+      $ passwd -d yourname
+
+  Step 4: Test login and show
+      $ su - yourname
+      $ id
+      $ exit
+      $ grep yourname /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  groupadd Accounts
+  groupadd Manager
+  useradd -u 12345 -c "surname" -g Accounts -G Manager yourname
+  passwd -d yourname
+  su - yourname
+  id
+  exit
+  grep yourname /etc/passwd
+
+======================================================================
+[O02] Backup /home into home.tar.bz2 and show size of both in human readable
+======================================================================
+QUESTION:
+Take the backup of /home directory into a file home.tar.bz2 using tar command with appropriate options and show the size of both /home and home.tar.bz2 file in human readable format. (May 2016)
+
+COMMAND SUMMARY:
+  tar -cvjf | du -sh
+
+STEPS TO MAKE:
+  Step 1: Backup with bzip2
+      $ tar -cvjf home.tar.bz2 /home
+
+  Step 2: Sizes
+      $ du -sh /home
+      $ du -h home.tar.bz2
+
+ALL COMMANDS (copy-paste):
+  tar -cvjf home.tar.bz2 /home
+  du -sh /home
+  du -h home.tar.bz2
+
+======================================================================
+[O03] Create file1 file2 with cat then join into file3 with output operator
+======================================================================
+QUESTION:
+Create two files file1 and file2 using cat command. Add the contents to it and save the file. Add the contents of these two files into file3 using output operator. Show the contents of file3. (May 2016, Dec 2016: datafile1/2/3)
+
+COMMAND SUMMARY:
+  cat > | cat file1 file2 > file3
+
+STEPS TO MAKE:
+  Step 1: Create file1
+      $ cat > file1
+      $ This is file1
+        (Ctrl+D)
+
+  Step 2: Create file2
+      $ cat > file2
+      $ This is file2
+        (Ctrl+D)
+
+  Step 3: Join both into file3
+      $ cat file1 file2 > file3
+
+  Step 4: Show file3
+      $ cat file3
+
+ALL COMMANDS (copy-paste):
+  cat > file1
+  This is file1
+  cat > file2
+  This is file2
+  cat file1 file2 > file3
+  cat file3
+
+NOTE: Use >> to append instead of overwrite.
+
+======================================================================
+[O04] Create soft link and hard link of /etc/passwd
+======================================================================
+QUESTION:
+Create soft link and hard link for a file /etc/passwd and show the result. (May 2016)
+
+COMMAND SUMMARY:
+  ln -s | ln | ls -li
+
+STEPS TO MAKE:
+  Step 1: Soft link
+      $ ln -s /etc/passwd pass_soft
+
+  Step 2: Hard link
+      $ ln /etc/passwd pass_hard
+
+  Step 3: Show result with inode
+      $ ls -li /etc/passwd pass_soft pass_hard
+
+ALL COMMANDS (copy-paste):
+  ln -s /etc/passwd pass_soft
+  ln /etc/passwd pass_hard
+  ls -li /etc/passwd pass_soft pass_hard
+
+NOTE: Hard link needs the same filesystem as /etc. Run in a directory like /etc or /root if you get a cross-device error.
+
+======================================================================
+[O05] Backup /boot into boot.tar.bz2 (and boot.tar.gz)
+======================================================================
+QUESTION:
+Take the backup of /boot directory using tar command in boot.tar.bz2 file. Use appropriate options of tar command. (May 2016, Apr 2017)
+
+COMMAND SUMMARY:
+  tar -cvjf / tar -cvzf
+
+STEPS TO MAKE:
+  Step 1: bzip2 version
+      $ tar -cvjf boot.tar.bz2 /boot
+
+  Step 2: gzip version
+      $ tar -cvzf boot.tar.gz /boot
+
+  Step 3: Show result
+      $ ls -lh boot.tar.*
+
+ALL COMMANDS (copy-paste):
+  tar -cvjf boot.tar.bz2 /boot
+  tar -cvzf boot.tar.gz /boot
+  ls -lh boot.tar.*
+
+======================================================================
+[O06] Create three groups three users add users to three groups respectively
+======================================================================
+QUESTION:
+Create three groups and three users and add these three users as member of three groups respectively. (May 2016)
+
+COMMAND SUMMARY:
+  groupadd | useradd | usermod -aG
+
+STEPS TO MAKE:
+  Step 1: Create groups
+      $ groupadd group1
+      $ groupadd group2
+      $ groupadd group3
+
+  Step 2: Create users
+      $ useradd user1
+      $ useradd user2
+      $ useradd user3
+
+  Step 3: Add respectively
+      $ usermod -aG group1 user1
+      $ usermod -aG group2 user2
+      $ usermod -aG group3 user3
+
+  Step 4: Show result
+      $ id user1 user2 user3
+      $ tail -3 /etc/group
+
+ALL COMMANDS (copy-paste):
+  groupadd group1
+  groupadd group2
+  groupadd group3
+  useradd user1
+  useradd user2
+  useradd user3
+  usermod -aG group1 user1
+  usermod -aG group2 user2
+  usermod -aG group3 user3
+  id user1 user2 user3
+  tail -3 /etc/group
+
+======================================================================
+[O07] usermod change comment student uid 7000 shell /bin/sh
+======================================================================
+QUESTION:
+Create a user with your name. Change user setting using usermod command as follows: comment as student, uid as 7000, shell as /bin/sh. Show the result. (May 2016)
+
+COMMAND SUMMARY:
+  useradd | usermod -c -u -s
+
+STEPS TO MAKE:
+  Step 1: Create user
+      $ useradd yourname
+
+  Step 2: Modify
+      $ usermod -c student -u 7000 -s /bin/sh yourname
+
+  Step 3: Show result
+      $ grep yourname /etc/passwd
+      $ id yourname
+
+ALL COMMANDS (copy-paste):
+  useradd yourname
+  usermod -c student -u 7000 -s /bin/sh yourname
+  grep yourname /etc/passwd
+  id yourname
+
+======================================================================
+[O08] Create three files single command chmod rw-r--rw- and directory with sticky bit
+======================================================================
+QUESTION:
+Create three files using a single command. Change permission as rw-r--rw- (or rw-r--r--). Create a directory and set sticky bit permissions on it. Show the result. (May 2016, Dec 2016, Nov 2018: /BCADATA)
+
+COMMAND SUMMARY:
+  touch | chmod numeric | mkdir | chmod +t
+
+STEPS TO MAKE:
+  Step 1: Create three files
+      $ touch f1 f2 f3
+
+  Step 2: Permission rw-r--rw- = 646   (rw-r--r-- would be 644)
+      $ chmod 646 f1 f2 f3
+      $ ls -l f1 f2 f3
+
+  Step 3: Create directory and set sticky bit
+      $ mkdir stickydir
+      $ chmod +t stickydir
+        # or numeric: chmod 1777 stickydir
+
+  Step 4: Show result (look for 't' at the end)
+      $ ls -ld stickydir
+        # drwxr-xr-t or drwxrwxrwt
+
+ALL COMMANDS (copy-paste):
+  touch f1 f2 f3
+  chmod 646 f1 f2 f3
+  ls -l f1 f2 f3
+  mkdir stickydir
+  chmod +t stickydir
+  ls -ld stickydir
+
+NOTE: For '/BCADATA with sticky bit': mkdir /BCADATA ; chmod +t /BCADATA ; ls -ld /BCADATA
+
+======================================================================
+[O09] Create group Sales / CEO create directory change group ownership
+======================================================================
+QUESTION:
+Create a group as Sales (or CEO). Create one directory. Change the group ownership of the directory to Sales group. (May 2016, Dec 2016)
+
+COMMAND SUMMARY:
+  groupadd | mkdir | chgrp | ls -ld
+
+STEPS TO MAKE:
+  Step 1: Create group
+      $ groupadd Sales
+
+  Step 2: Create directory
+      $ mkdir salesdir
+
+  Step 3: Change group
+      $ chgrp Sales salesdir
+
+  Step 4: Show result
+      $ ls -ld salesdir
+
+ALL COMMANDS (copy-paste):
+  groupadd Sales
+  mkdir salesdir
+  chgrp Sales salesdir
+  ls -ld salesdir
+
+======================================================================
+[O10] View IP save old IP then set new IP with correct net mask (20.21.23.100, 10.10.1.100, 144.16.10.110)
+======================================================================
+QUESTION:
+View the IP address of your system. Save the output in a file OldIPAddress. Change the IP address as 20.21.23.100 (or 10.10.1.100 / 144.16.10.110) with appropriate net mask. Show the result.
+
+COMMAND SUMMARY:
+  ifconfig > file | ifconfig netmask | ip addr
+
+STEPS TO MAKE:
+  Step 1: Save old IP
+      $ ifconfig > OldIPAddress
+        # or: ip addr show > OldIPAddress
+
+  Step 2: Class A (20.21.23.100 or 10.10.1.100) -> mask 255.0.0.0
+      $ ifconfig ens33 20.21.23.100 netmask 255.0.0.0 up
+      $ ifconfig ens33 10.10.1.100 netmask 255.0.0.0 up
+
+  Step 3: Class B (144.16.10.110) -> mask 255.255.0.0
+      $ ifconfig ens33 144.16.10.110 netmask 255.255.0.0 up
+
+  Step 4: Show result
+      $ ifconfig ens33
+
+ALL COMMANDS (copy-paste):
+  ifconfig > OldIPAddress
+  ifconfig ens33 20.21.23.100 netmask 255.0.0.0 up
+  ifconfig ens33 10.10.1.100 netmask 255.0.0.0 up
+  ifconfig ens33 144.16.10.110 netmask 255.255.0.0 up
+  ifconfig ens33
+
+NOTE: Appropriate mask by class: 1-126 Class A = 255.0.0.0, 128-191 Class B = 255.255.0.0, 192-223 Class C = 255.255.255.0. Replace ens33 with your interface.
+
+======================================================================
+[O11] Backup /etc into etc.tar (also etc.tar.gz) using tar
+======================================================================
+QUESTION:
+Take the backup of /etc directory using tar command in etc.tar file (or etc.tar.gz). (Dec 2016, Apr 2017)
+
+COMMAND SUMMARY:
+  tar -cvf / tar -cvzf
+
+STEPS TO MAKE:
+  Step 1: Plain tar
+      $ tar -cvf etc.tar /etc
+
+  Step 2: gzip version
+      $ tar -cvzf etc.tar.gz /etc
+
+  Step 3: Show result
+      $ ls -lh etc.tar etc.tar.gz
+
+ALL COMMANDS (copy-paste):
+  tar -cvf etc.tar /etc
+  tar -cvzf etc.tar.gz /etc
+  ls -lh etc.tar etc.tar.gz
+
+======================================================================
+[O12] Create user and a group and add user as member of group
+======================================================================
+QUESTION:
+Create a user with your name. Create a group, add the user as member of this group. Show the result. (Dec 2016)
+
+COMMAND SUMMARY:
+  useradd | groupadd | usermod -aG | id
+
+STEPS TO MAKE:
+  Step 1: Create user and group
+      $ useradd yourname
+      $ groupadd mygroup
+
+  Step 2: Add user
+      $ usermod -aG mygroup yourname
+
+  Step 3: Show result
+      $ id yourname
+      $ grep mygroup /etc/group
+
+ALL COMMANDS (copy-paste):
+  useradd yourname
+  groupadd mygroup
+  usermod -aG mygroup yourname
+  id yourname
+  grep mygroup /etc/group
+
+======================================================================
+[O13] Create user uid 7600 secondary group TMVStudents comment TMVUser set password
+======================================================================
+QUESTION:
+Create a user with your name, set uid as 7600, secondary group as TMVStudents, comment as TMVUser. Set the password. (Dec 2016)
+
+COMMAND SUMMARY:
+  groupadd | useradd -u -G -c | passwd
+
+STEPS TO MAKE:
+  Step 1: Create group
+      $ groupadd TMVStudents
+
+  Step 2: Create user
+      $ useradd -u 7600 -G TMVStudents -c TMVUser yourname
+
+  Step 3: Set password
+      $ passwd yourname
+
+  Step 4: Show result
+      $ id yourname
+      $ grep yourname /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  groupadd TMVStudents
+  useradd -u 7600 -G TMVStudents -c TMVUser yourname
+  passwd yourname
+  id yourname
+  grep yourname /etc/passwd
+
+======================================================================
+[O14] Create user uid 1234 comment student secondary group BCA password California@test.com
+======================================================================
+QUESTION:
+Create a user with your name and set uid as 1234, comment as student, secondary group as BCA. Set the password as California@test.com. Check the result. (Apr 2017)
+
+COMMAND SUMMARY:
+  groupadd | useradd -u -c -G | chpasswd
+
+STEPS TO MAKE:
+  Step 1: Create group
+      $ groupadd BCA
+
+  Step 2: Create user
+      $ useradd -u 1234 -c student -G BCA yourname
+
+  Step 3: Set password
+      $ echo "yourname:California@test.com" | chpasswd
+
+  Step 4: Check result
+      $ id yourname
+      $ grep yourname /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  groupadd BCA
+  useradd -u 1234 -c student -G BCA yourname
+  echo "yourname:California@test.com" | chpasswd
+  id yourname
+  grep yourname /etc/passwd
+
+======================================================================
+[O15] Create user uid 3000 primary group apache secondary MCA comment user
+======================================================================
+QUESTION:
+Create user with your name with uid as 3000, primary group as apache, secondary group as MCA and comment as user. Set the password as Test123@xyz.com. (Apr 2017)
+
+COMMAND SUMMARY:
+  useradd -u -g -G -c | chpasswd
+
+STEPS TO MAKE:
+  Step 1: Create groups if missing
+      $ getent group apache || groupadd apache
+      $ groupadd MCA
+
+  Step 2: Create user
+      $ useradd -u 3000 -g apache -G MCA -c user yourname
+
+  Step 3: Set password
+      $ echo "yourname:Test123@xyz.com" | chpasswd
+
+  Step 4: Show result
+      $ id yourname
+
+ALL COMMANDS (copy-paste):
+  getent group apache || groupadd apache
+  groupadd MCA
+  useradd -u 3000 -g apache -G MCA -c user yourname
+  echo "yourname:Test123@xyz.com" | chpasswd
+  id yourname
+
+======================================================================
+[O16] Create user uid 6000 comment Manager shell /bin/nologin password Xrt134@ffdr.123
+======================================================================
+QUESTION:
+Create user with your name, set uid as 6000, comment as Manager and shell as /bin/nologin. Set the password as Xrt134@ffdr.123. (Apr 2017)
+
+COMMAND SUMMARY:
+  useradd -u -c -s | chpasswd
+
+STEPS TO MAKE:
+  Step 1: Create user
+      $ useradd -u 6000 -c Manager -s /sbin/nologin yourname
+
+  Step 2: Set password
+      $ echo "yourname:Xrt134@ffdr.123" | chpasswd
+
+  Step 3: Show result and test
+      $ grep yourname /etc/passwd
+      $ su - yourname   # not available message
+
+ALL COMMANDS (copy-paste):
+  useradd -u 6000 -c Manager -s /sbin/nologin yourname
+  echo "yourname:Xrt134@ffdr.123" | chpasswd
+  grep yourname /etc/passwd
+  su - yourname   # not available message
+
+NOTE: Real path is /sbin/nologin. Check with: which nologin
+
+======================================================================
+[O17] Create three files single command, three directories, copy each file in each directory
+======================================================================
+QUESTION:
+Create three files with single command. Create any three directories. Copy each file in each of these directories. (Apr 2017)
+
+COMMAND SUMMARY:
+  touch | mkdir | cp
+
+STEPS TO MAKE:
+  Step 1: Create three files
+      $ touch f1 f2 f3
+
+  Step 2: Create three directories
+      $ mkdir d1 d2 d3
+
+  Step 3: Copy one file into each directory
+      $ cp f1 d1/
+      $ cp f2 d2/
+      $ cp f3 d3/
+
+  Step 4: (If every file must go in every directory)
+      $ for d in d1 d2 d3; do cp f1 f2 f3 $d/; done
+
+  Step 5: Show result
+      $ ls -R
+
+ALL COMMANDS (copy-paste):
+  touch f1 f2 f3
+  mkdir d1 d2 d3
+  cp f1 d1/
+  cp f2 d2/
+  cp f3 d3/
+  for d in d1 d2 d3; do cp f1 f2 f3 $d/; done
+  ls -R
+
+======================================================================
+[O18] Create /BCADATA copy files from /boot and backup bcadatabackup.tar.bz2
+======================================================================
+QUESTION:
+Create a directory as /BCADATA. Copy files from /boot directory to it. Take the backup of /BCADATA into bcadatabackup.tar.bz2 using tar command. (Apr 2017)
+
+COMMAND SUMMARY:
+  mkdir | cp -r | tar -cvjf
+
+STEPS TO MAKE:
+  Step 1: Create directory
+      $ mkdir /BCADATA
+
+  Step 2: Copy files from /boot
+      $ cp -rv /boot/* /BCADATA/
+
+  Step 3: Backup with bzip2
+      $ tar -cvjf bcadatabackup.tar.bz2 /BCADATA
+
+  Step 4: Show result
+      $ ls -lh bcadatabackup.tar.bz2
+
+ALL COMMANDS (copy-paste):
+  mkdir /BCADATA
+  cp -rv /boot/* /BCADATA/
+  tar -cvjf bcadatabackup.tar.bz2 /BCADATA
+  ls -lh bcadatabackup.tar.bz2
+
+======================================================================
+[O19] Create two groups MCA BCA and users MCAuser1 BCAuser1 add as members respectively
+======================================================================
+QUESTION:
+Create two groups MCA and BCA. Create two users MCAuser1 and BCAuser1, set password to these users and add these users as members of MCA and BCA groups respectively. (Nov 2018)
+
+COMMAND SUMMARY:
+  groupadd | useradd | passwd | usermod -aG
+
+STEPS TO MAKE:
+  Step 1: Create groups
+      $ groupadd MCA
+      $ groupadd BCA
+
+  Step 2: Create users and passwords
+      $ useradd MCAuser1
+      $ useradd BCAuser1
+      $ passwd MCAuser1
+      $ passwd BCAuser1
+
+  Step 3: Add respectively
+      $ usermod -aG MCA MCAuser1
+      $ usermod -aG BCA BCAuser1
+
+  Step 4: Show result
+      $ id MCAuser1
+      $ id BCAuser1
+
+ALL COMMANDS (copy-paste):
+  groupadd MCA
+  groupadd BCA
+  useradd MCAuser1
+  useradd BCAuser1
+  passwd MCAuser1
+  passwd BCAuser1
+  usermod -aG MCA MCAuser1
+  usermod -aG BCA BCAuser1
+  id MCAuser1
+  id BCAuser1
+
+======================================================================
+[O20] Backup /home in homebackup.tar using tar
+======================================================================
+QUESTION:
+Take the backup of /home directory in homebackup.tar file using tar command. (Nov 2018)
+
+COMMAND SUMMARY:
+  tar -cvf
+
+STEPS TO MAKE:
+  Step 1: Create backup
+      $ tar -cvf homebackup.tar /home
+
+  Step 2: Show result
+      $ ls -lh homebackup.tar
+      $ tar -tvf homebackup.tar | head
+
+ALL COMMANDS (copy-paste):
+  tar -cvf homebackup.tar /home
+  ls -lh homebackup.tar
+  tar -tvf homebackup.tar | head
+
+======================================================================
+[O21] Create user uid 1234 comment student shell /bin/sh create group users add user
+======================================================================
+QUESTION:
+Create user with your name, uid as 1234, comment as student and shell as /bin/sh. Set any password. Check the user login. Create one group as users add this user as a member of users group. (Nov 2018)
+
+COMMAND SUMMARY:
+  useradd -u -c -s | passwd | groupadd | usermod -aG
+
+STEPS TO MAKE:
+  Step 1: Create user
+      $ useradd -u 1234 -c student -s /bin/sh yourname
+
+  Step 2: Set password
+      $ passwd yourname
+
+  Step 3: Check login
+      $ su - yourname
+      $ exit
+
+  Step 4: Create group (it may already exist) and add user
+      $ getent group users || groupadd users
+      $ usermod -aG users yourname
+
+  Step 5: Show result
+      $ id yourname
+
+ALL COMMANDS (copy-paste):
+  useradd -u 1234 -c student -s /bin/sh yourname
+  passwd yourname
+  su - yourname
+  exit
+  getent group users || groupadd users
+  usermod -aG users yourname
+  id yourname
+
+======================================================================
+[O22] Create three associated directories single command three files each chmod r--r--r--
+======================================================================
+QUESTION:
+Create three associated directories with single command. Create three files in each directory and change the permission of each file as r--r--r--. (Nov 2018)
+
+COMMAND SUMMARY:
+  mkdir -p | touch | chmod 444
+
+STEPS TO MAKE:
+  Step 1: Create nested directories
+      $ mkdir -p d1/d2/d3
+
+  Step 2: Create three files in each directory
+      $ touch d1/f{1..3} d1/d2/f{1..3} d1/d2/d3/f{1..3}
+
+  Step 3: Permission r--r--r-- = 444
+      $ chmod 444 d1/f* d1/d2/f* d1/d2/d3/f*
+
+  Step 4: Show result
+      $ ls -lR d1
+
+ALL COMMANDS (copy-paste):
+  mkdir -p d1/d2/d3
+  touch d1/f{1..3} d1/d2/f{1..3} d1/d2/d3/f{1..3}
+  chmod 444 d1/f* d1/d2/f* d1/d2/d3/f*
+  ls -lR d1
+
+======================================================================
+[O23] Change hostname to user10.tmv.com / server1.cracker.org and show result
+======================================================================
+QUESTION:
+View the current hostname and then change the hostname as user10.tmv.com (or server1.cracker.org) and show the result. (Nov 2018)
+
+COMMAND SUMMARY:
+  hostname | hostnamectl set-hostname
+
+STEPS TO MAKE:
+  Step 1: View current hostname
+      $ hostname
+      $ hostnamectl
+
+  Step 2: Change hostname
+      $ hostnamectl set-hostname user10.tmv.com
+        # OR (older systems)
+      $ hostname user10.tmv.com
+
+  Step 3: Make it permanent on old systems
+      $ vi /etc/hostname      # put user10.tmv.com
+        # RHEL 6: edit /etc/sysconfig/network -> HOSTNAME=user10.tmv.com
+
+  Step 4: Show result
+      $ hostname
+      $ cat /etc/hostname
+
+ALL COMMANDS (copy-paste):
+  hostname
+  hostnamectl
+  hostnamectl set-hostname user10.tmv.com
+  hostname user10.tmv.com
+  vi /etc/hostname      # put user10.tmv.com
+  hostname
+  cat /etc/hostname
+
+NOTE: Open a new terminal to see the new name in the prompt.
+
+======================================================================
+[O24] Create user nologin shell with PRN uid check login then change shell to bash
+======================================================================
+QUESTION:
+Create user with your name and uid as last four digits of your PRN no. Set shell as /bin/nologin and set the password. Check the user login. Then change the shell as /bin/bash. (Nov 2018, Apr 2024)
+
+COMMAND SUMMARY:
+  useradd -u -s | chpasswd | su - | usermod -s
+
+STEPS TO MAKE:
+  Step 1: Create user (example PRN last 4 = 4567)
+      $ useradd -u 4567 -s /sbin/nologin yourname
+
+  Step 2: Set password
+      $ passwd yourname
+
+  Step 3: Check login
+      $ su - yourname      # account not available
+
+  Step 4: Change shell
+      $ usermod -s /bin/bash yourname
+
+  Step 5: Check again
+      $ su - yourname
+      $ grep yourname /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  useradd -u 4567 -s /sbin/nologin yourname
+  passwd yourname
+  su - yourname      # account not available
+  usermod -s /bin/bash yourname
+  su - yourname
+  grep yourname /etc/passwd
+
+NOTE: Same as P17. Passwords in papers: 123#AbyT / 12AB3#AbyT / Bca@12#
+
+======================================================================
+[O25] Schedule job to display Hello on 10th June at 10:30 PM
+======================================================================
+QUESTION:
+Schedule a job to display "Hello" message on 10th June at 10:30 PM. (Dec 2016)
+
+COMMAND SUMMARY:
+  at | atq
+
+STEPS TO MAKE:
+  Step 1: Start atd
+      $ systemctl start atd
+
+  Step 2: Schedule (10:30 PM = 22:30)
+      $ at 22:30 June 10
+      $ at> echo "Hello" > /dev/pts/0
+      $ at> (Ctrl+D)
+
+  Step 3: Show result
+      $ atq
+
+ALL COMMANDS (copy-paste):
+  systemctl start atd
+  at 22:30 June 10
+  atq
+
+NOTE: Get your terminal with the tty command. Same method as P04.
+

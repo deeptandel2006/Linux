@@ -1,0 +1,23 @@
+======================================================================
+[P03] Backup /home using tar and show size with du
+======================================================================
+QUESTION:
+Take the backup of /home directory using tar command. Show the size of the backup file in human readable format using du command.
+
+COMMAND SUMMARY:
+  tar -cvzf | du -h
+
+STEPS TO MAKE:
+  Step 1: Create the compressed backup
+      $ tar -cvzf home_backup.tar.gz /home
+
+  Step 2: Show size in human readable format
+      $ du -h home_backup.tar.gz
+      $ ls -lh home_backup.tar.gz
+
+ALL COMMANDS (copy-paste):
+  tar -cvzf home_backup.tar.gz /home
+  du -h home_backup.tar.gz
+  ls -lh home_backup.tar.gz
+
+NOTE: Options: c=create v=verbose z=gzip f=file name. For plain tar use: tar -cvf home_backup.tar /home

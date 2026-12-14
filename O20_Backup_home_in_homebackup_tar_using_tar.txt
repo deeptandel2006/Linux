@@ -1,0 +1,21 @@
+======================================================================
+[O20] Backup /home in homebackup.tar using tar
+======================================================================
+QUESTION:
+Take the backup of /home directory in homebackup.tar file using tar command. (Nov 2018)
+
+COMMAND SUMMARY:
+  tar -cvf
+
+STEPS TO MAKE:
+  Step 1: Create backup
+      $ tar -cvf homebackup.tar /home
+
+  Step 2: Show result
+      $ ls -lh homebackup.tar
+      $ tar -tvf homebackup.tar | head
+
+ALL COMMANDS (copy-paste):
+  tar -cvf homebackup.tar /home
+  ls -lh homebackup.tar
+  tar -tvf homebackup.tar | head

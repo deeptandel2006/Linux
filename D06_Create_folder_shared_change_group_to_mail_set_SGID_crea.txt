@@ -1,0 +1,40 @@
+======================================================================
+[D06] Create folder shared change group to mail set SGID create file
+======================================================================
+QUESTION:
+Create a folder name shared. Change the group of folder to mail. Create new file file1 in shared folder, set SGID to shared folder. Create new file inside shared folder. Show the result.
+
+COMMAND SUMMARY:
+  mkdir | chgrp | touch | chmod g+s | ls -l
+
+STEPS TO MAKE:
+  Step 1: Create folder
+      $ mkdir shared
+
+  Step 2: Change group to mail
+      $ chgrp mail shared
+
+  Step 3: Create file1 (BEFORE SGID)
+      $ touch shared/file1
+
+  Step 4: Set SGID on the folder
+      $ chmod g+s shared
+        # or numeric: chmod 2775 shared
+
+  Step 5: Create a new file (AFTER SGID)
+      $ touch shared/file2
+
+  Step 6: Show result
+      $ ls -ld shared
+      $ ls -l shared
+
+ALL COMMANDS (copy-paste):
+  mkdir shared
+  chgrp mail shared
+  touch shared/file1
+  chmod g+s shared
+  touch shared/file2
+  ls -ld shared
+  ls -l shared
+
+NOTE: Result: shared shows 's' in group execute (drwxrwsr-x). file2 inherits group 'mail', file1 keeps your old group.

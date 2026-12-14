@@ -1,0 +1,23 @@
+======================================================================
+[P22] Backup /boot into boot.tar.gz using tar
+======================================================================
+QUESTION:
+Take a backup of /boot directory using tar command in the file boot.tar.gz. Use appropriate option for tar command.
+
+COMMAND SUMMARY:
+  tar -cvzf
+
+STEPS TO MAKE:
+  Step 1: Create gzip backup
+      $ tar -cvzf boot.tar.gz /boot
+
+  Step 2: Show the result
+      $ ls -lh boot.tar.gz
+      $ tar -tzf boot.tar.gz | head
+
+ALL COMMANDS (copy-paste):
+  tar -cvzf boot.tar.gz /boot
+  ls -lh boot.tar.gz
+  tar -tzf boot.tar.gz | head
+
+NOTE: For boot.tar.bz2 use -cvjf instead of -cvzf.

@@ -1,0 +1,35 @@
+======================================================================
+[O21] Create user uid 1234 comment student shell /bin/sh create group users add user
+======================================================================
+QUESTION:
+Create user with your name, uid as 1234, comment as student and shell as /bin/sh. Set any password. Check the user login. Create one group as users add this user as a member of users group. (Nov 2018)
+
+COMMAND SUMMARY:
+  useradd -u -c -s | passwd | groupadd | usermod -aG
+
+STEPS TO MAKE:
+  Step 1: Create user
+      $ useradd -u 1234 -c student -s /bin/sh yourname
+
+  Step 2: Set password
+      $ passwd yourname
+
+  Step 3: Check login
+      $ su - yourname
+      $ exit
+
+  Step 4: Create group (it may already exist) and add user
+      $ getent group users || groupadd users
+      $ usermod -aG users yourname
+
+  Step 5: Show result
+      $ id yourname
+
+ALL COMMANDS (copy-paste):
+  useradd -u 1234 -c student -s /bin/sh yourname
+  passwd yourname
+  su - yourname
+  exit
+  getent group users || groupadd users
+  usermod -aG users yourname
+  id yourname

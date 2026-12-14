@@ -1,0 +1,31 @@
+======================================================================
+[P21] Create /data/data1/data2 single command change group to apache
+======================================================================
+QUESTION:
+Create an associated directory structure as /data/data1/data2 with single command, change the group ownership of this directories to apache group and show the result.
+
+COMMAND SUMMARY:
+  mkdir -p | chgrp -R | ls -lR
+
+STEPS TO MAKE:
+  Step 1: Create nested directories
+      $ mkdir -p /data/data1/data2
+
+  Step 2: Create apache group if missing
+      $ getent group apache || groupadd apache
+
+  Step 3: Change group of all dirs (-R recursive)
+      $ chgrp -R apache /data
+
+  Step 4: Show result
+      $ ls -lR /data
+      $ ls -ld /data /data/data1 /data/data1/data2
+
+ALL COMMANDS (copy-paste):
+  mkdir -p /data/data1/data2
+  getent group apache || groupadd apache
+  chgrp -R apache /data
+  ls -lR /data
+  ls -ld /data /data/data1 /data/data1/data2
+
+NOTE: For /data/data1/data2/data3 (2017 paper) just add /data3 to the mkdir path.

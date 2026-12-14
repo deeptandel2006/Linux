@@ -1,0 +1,21 @@
+======================================================================
+[D08] Find files in /dev bigger than 1MB older than 10 days save data.txt
+======================================================================
+QUESTION:
+Find all files from the /dev folder that have a file size of more than 1 MB and were created more than 10 days ago. Save the output in data.txt file. Show the result.
+
+COMMAND SUMMARY:
+  find -size +1M -ctime +10 > data.txt
+
+STEPS TO MAKE:
+  Step 1: Find and save (errors hidden)
+      $ find /dev -size +1M -ctime +10 2>/dev/null > data.txt
+
+  Step 2: Show result
+      $ cat data.txt
+
+ALL COMMANDS (copy-paste):
+  find /dev -size +1M -ctime +10 2>/dev/null > data.txt
+  cat data.txt
+
+NOTE: /dev has few real big files so data.txt may be empty or small - that is normal. Use -type f to list only regular files.

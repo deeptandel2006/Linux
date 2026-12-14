@@ -1,0 +1,35 @@
+======================================================================
+[O08] Create three files single command chmod rw-r--rw- and directory with sticky bit
+======================================================================
+QUESTION:
+Create three files using a single command. Change permission as rw-r--rw- (or rw-r--r--). Create a directory and set sticky bit permissions on it. Show the result. (May 2016, Dec 2016, Nov 2018: /BCADATA)
+
+COMMAND SUMMARY:
+  touch | chmod numeric | mkdir | chmod +t
+
+STEPS TO MAKE:
+  Step 1: Create three files
+      $ touch f1 f2 f3
+
+  Step 2: Permission rw-r--rw- = 646   (rw-r--r-- would be 644)
+      $ chmod 646 f1 f2 f3
+      $ ls -l f1 f2 f3
+
+  Step 3: Create directory and set sticky bit
+      $ mkdir stickydir
+      $ chmod +t stickydir
+        # or numeric: chmod 1777 stickydir
+
+  Step 4: Show result (look for 't' at the end)
+      $ ls -ld stickydir
+        # drwxr-xr-t or drwxrwxrwt
+
+ALL COMMANDS (copy-paste):
+  touch f1 f2 f3
+  chmod 646 f1 f2 f3
+  ls -l f1 f2 f3
+  mkdir stickydir
+  chmod +t stickydir
+  ls -ld stickydir
+
+NOTE: For '/BCADATA with sticky bit': mkdir /BCADATA ; chmod +t /BCADATA ; ls -ld /BCADATA

@@ -1,0 +1,33 @@
+======================================================================
+[P02] Create user and file1000 change owner and group apache
+======================================================================
+QUESTION:
+Create a user with your name and create a file as file1000, change the ownership of the file for your username and group ownership for group apache and show the result.
+
+COMMAND SUMMARY:
+  useradd | touch | chown user:group | ls -l
+
+STEPS TO MAKE:
+  Step 1: Create the user
+      $ useradd yourname
+
+  Step 2: Create group apache if it does not exist
+      $ getent group apache || groupadd apache
+
+  Step 3: Create the file
+      $ touch file1000
+
+  Step 4: Change owner and group in one command
+      $ chown yourname:apache file1000
+
+  Step 5: Show the result
+      $ ls -l file1000
+
+ALL COMMANDS (copy-paste):
+  useradd yourname
+  getent group apache || groupadd apache
+  touch file1000
+  chown yourname:apache file1000
+  ls -l file1000
+
+NOTE: Alternative: chown yourname file1000 ; chgrp apache file1000

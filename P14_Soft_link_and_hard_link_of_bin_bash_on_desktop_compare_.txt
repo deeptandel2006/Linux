@@ -1,0 +1,35 @@
+======================================================================
+[P14] Soft link and hard link of /bin/bash on desktop compare size inode
+======================================================================
+QUESTION:
+Create a soft link and hard link of /bin/bash file on the desktop and show the result. Compare the sizes of original file, soft link and hard link. Display inode numbers also.
+
+COMMAND SUMMARY:
+  ln -s | ln | ls -li | stat
+
+STEPS TO MAKE:
+  Step 1: Go to desktop
+      $ cd ~/Desktop
+
+  Step 2: Create soft (symbolic) link
+      $ ln -s /bin/bash softlink_bash
+
+  Step 3: Create hard link
+      $ ln /bin/bash hardlink_bash
+
+  Step 4: Show result with inode numbers (-i) and sizes
+      $ ls -li /bin/bash softlink_bash hardlink_bash
+
+  Step 5: Compare sizes in readable form
+      $ ls -lh /bin/bash softlink_bash hardlink_bash
+      $ stat /bin/bash
+
+ALL COMMANDS (copy-paste):
+  cd ~/Desktop
+  ln -s /bin/bash softlink_bash
+  ln /bin/bash hardlink_bash
+  ls -li /bin/bash softlink_bash hardlink_bash
+  ls -lh /bin/bash softlink_bash hardlink_bash
+  stat /bin/bash
+
+NOTE: Soft link has its own inode and a tiny size (length of the path). Hard link has the SAME inode and SAME size as the original. If hard link fails with 'Invalid cross-device link', Desktop is on another filesystem: run as root and use a path on the same filesystem, or on modern systems where /bin -> /usr/bin use: ln /usr/bin/bash hardlink_bash

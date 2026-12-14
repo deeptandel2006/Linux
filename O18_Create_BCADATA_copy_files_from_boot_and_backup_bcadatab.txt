@@ -1,0 +1,27 @@
+======================================================================
+[O18] Create /BCADATA copy files from /boot and backup bcadatabackup.tar.bz2
+======================================================================
+QUESTION:
+Create a directory as /BCADATA. Copy files from /boot directory to it. Take the backup of /BCADATA into bcadatabackup.tar.bz2 using tar command. (Apr 2017)
+
+COMMAND SUMMARY:
+  mkdir | cp -r | tar -cvjf
+
+STEPS TO MAKE:
+  Step 1: Create directory
+      $ mkdir /BCADATA
+
+  Step 2: Copy files from /boot
+      $ cp -rv /boot/* /BCADATA/
+
+  Step 3: Backup with bzip2
+      $ tar -cvjf bcadatabackup.tar.bz2 /BCADATA
+
+  Step 4: Show result
+      $ ls -lh bcadatabackup.tar.bz2
+
+ALL COMMANDS (copy-paste):
+  mkdir /BCADATA
+  cp -rv /boot/* /BCADATA/
+  tar -cvjf bcadatabackup.tar.bz2 /BCADATA
+  ls -lh bcadatabackup.tar.bz2

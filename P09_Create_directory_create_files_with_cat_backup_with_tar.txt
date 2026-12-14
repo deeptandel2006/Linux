@@ -1,0 +1,35 @@
+======================================================================
+[P09] Create directory, create files with cat, backup with tar
+======================================================================
+QUESTION:
+Create one directory, create files in it using cat command, take the backup of this directory using tar command.
+
+COMMAND SUMMARY:
+  mkdir | cat > file | tar -cvf
+
+STEPS TO MAKE:
+  Step 1: Create directory
+      $ mkdir mydir
+
+  Step 2: Create files using cat (type text, then Ctrl+D)
+      $ cat > mydir/file1.txt
+      $ Hello this is file1
+        (Ctrl+D)
+      $ cat > mydir/file2.txt
+      $ This is file2
+        (Ctrl+D)
+
+  Step 3: Backup the directory
+      $ tar -cvf mydir.tar mydir
+
+  Step 4: Verify contents of the backup
+      $ tar -tvf mydir.tar
+
+ALL COMMANDS (copy-paste):
+  mkdir mydir
+  cat > mydir/file1.txt
+  Hello this is file1
+  cat > mydir/file2.txt
+  This is file2
+  tar -cvf mydir.tar mydir
+  tar -tvf mydir.tar

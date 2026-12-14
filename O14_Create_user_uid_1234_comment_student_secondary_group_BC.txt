@@ -1,0 +1,29 @@
+======================================================================
+[O14] Create user uid 1234 comment student secondary group BCA password California@test.com
+======================================================================
+QUESTION:
+Create a user with your name and set uid as 1234, comment as student, secondary group as BCA. Set the password as California@test.com. Check the result. (Apr 2017)
+
+COMMAND SUMMARY:
+  groupadd | useradd -u -c -G | chpasswd
+
+STEPS TO MAKE:
+  Step 1: Create group
+      $ groupadd BCA
+
+  Step 2: Create user
+      $ useradd -u 1234 -c student -G BCA yourname
+
+  Step 3: Set password
+      $ echo "yourname:California@test.com" | chpasswd
+
+  Step 4: Check result
+      $ id yourname
+      $ grep yourname /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  groupadd BCA
+  useradd -u 1234 -c student -G BCA yourname
+  echo "yourname:California@test.com" | chpasswd
+  id yourname
+  grep yourname /etc/passwd

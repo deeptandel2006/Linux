@@ -1,0 +1,29 @@
+======================================================================
+[O15] Create user uid 3000 primary group apache secondary MCA comment user
+======================================================================
+QUESTION:
+Create user with your name with uid as 3000, primary group as apache, secondary group as MCA and comment as user. Set the password as Test123@xyz.com. (Apr 2017)
+
+COMMAND SUMMARY:
+  useradd -u -g -G -c | chpasswd
+
+STEPS TO MAKE:
+  Step 1: Create groups if missing
+      $ getent group apache || groupadd apache
+      $ groupadd MCA
+
+  Step 2: Create user
+      $ useradd -u 3000 -g apache -G MCA -c user yourname
+
+  Step 3: Set password
+      $ echo "yourname:Test123@xyz.com" | chpasswd
+
+  Step 4: Show result
+      $ id yourname
+
+ALL COMMANDS (copy-paste):
+  getent group apache || groupadd apache
+  groupadd MCA
+  useradd -u 3000 -g apache -G MCA -c user yourname
+  echo "yourname:Test123@xyz.com" | chpasswd
+  id yourname

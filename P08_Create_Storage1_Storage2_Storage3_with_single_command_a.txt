@@ -1,0 +1,23 @@
+======================================================================
+[P08] Create /Storage1/Storage2/Storage3 with single command and tree
+======================================================================
+QUESTION:
+Create associated directory structure as /Storage1/Storage2/Storage3 with single command, also display the execution of the command and show the output using tree command.
+
+COMMAND SUMMARY:
+  mkdir -pv | tree
+
+STEPS TO MAKE:
+  Step 1: Create nested dirs (-p parents, -v show execution)
+      $ mkdir -pv /Storage1/Storage2/Storage3
+
+  Step 2: Install tree if missing
+      $ yum install tree   # or: apt install tree
+
+  Step 3: Show structure
+      $ tree /Storage1
+
+ALL COMMANDS (copy-paste):
+  mkdir -pv /Storage1/Storage2/Storage3
+  yum install tree   # or: apt install tree
+  tree /Storage1

@@ -1,0 +1,32 @@
+======================================================================
+[O10] View IP save old IP then set new IP with correct net mask (20.21.23.100, 10.10.1.100, 144.16.10.110)
+======================================================================
+QUESTION:
+View the IP address of your system. Save the output in a file OldIPAddress. Change the IP address as 20.21.23.100 (or 10.10.1.100 / 144.16.10.110) with appropriate net mask. Show the result.
+
+COMMAND SUMMARY:
+  ifconfig > file | ifconfig netmask | ip addr
+
+STEPS TO MAKE:
+  Step 1: Save old IP
+      $ ifconfig > OldIPAddress
+        # or: ip addr show > OldIPAddress
+
+  Step 2: Class A (20.21.23.100 or 10.10.1.100) -> mask 255.0.0.0
+      $ ifconfig ens33 20.21.23.100 netmask 255.0.0.0 up
+      $ ifconfig ens33 10.10.1.100 netmask 255.0.0.0 up
+
+  Step 3: Class B (144.16.10.110) -> mask 255.255.0.0
+      $ ifconfig ens33 144.16.10.110 netmask 255.255.0.0 up
+
+  Step 4: Show result
+      $ ifconfig ens33
+
+ALL COMMANDS (copy-paste):
+  ifconfig > OldIPAddress
+  ifconfig ens33 20.21.23.100 netmask 255.0.0.0 up
+  ifconfig ens33 10.10.1.100 netmask 255.0.0.0 up
+  ifconfig ens33 144.16.10.110 netmask 255.255.0.0 up
+  ifconfig ens33
+
+NOTE: Appropriate mask by class: 1-126 Class A = 255.0.0.0, 128-191 Class B = 255.255.0.0, 192-223 Class C = 255.255.255.0. Replace ens33 with your interface.

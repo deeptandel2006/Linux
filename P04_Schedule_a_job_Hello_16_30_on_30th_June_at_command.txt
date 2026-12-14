@@ -1,0 +1,41 @@
+======================================================================
+[P04] Schedule a job Hello 16:30 on 30th June (at command)
+======================================================================
+QUESTION:
+Schedule a job to display "Hello" message at 16:30 PM on 30th June.
+
+COMMAND SUMMARY:
+  systemctl start atd | at | atq | atrm
+
+STEPS TO MAKE:
+  Step 1: Make sure the at daemon is running
+      $ systemctl start atd
+      $ systemctl status atd
+
+  Step 2: Find your terminal name (to print the message there)
+      $ tty
+
+  Step 3: Schedule the job
+      $ at 16:30 June 30
+      $ at> echo "Hello" > /dev/pts/0
+      $ at> (press Ctrl+D)
+
+  Step 4: One-line alternative
+      $ echo 'echo Hello > /dev/pts/0' | at 16:30 Jun 30
+
+  Step 5: List scheduled jobs (show the result)
+      $ atq
+
+  Step 6: Remove a job if needed
+      $ atrm JOB_NUMBER
+
+ALL COMMANDS (copy-paste):
+  systemctl start atd
+  systemctl status atd
+  tty
+  at 16:30 June 30
+  echo 'echo Hello > /dev/pts/0' | at 16:30 Jun 30
+  atq
+  atrm JOB_NUMBER
+
+NOTE: Use the tty value from step 2 instead of /dev/pts/0. If at is missing: yum install at  /  apt install at

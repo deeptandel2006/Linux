@@ -1,0 +1,35 @@
+======================================================================
+[O03] Create file1 file2 with cat then join into file3 with output operator
+======================================================================
+QUESTION:
+Create two files file1 and file2 using cat command. Add the contents to it and save the file. Add the contents of these two files into file3 using output operator. Show the contents of file3. (May 2016, Dec 2016: datafile1/2/3)
+
+COMMAND SUMMARY:
+  cat > | cat file1 file2 > file3
+
+STEPS TO MAKE:
+  Step 1: Create file1
+      $ cat > file1
+      $ This is file1
+        (Ctrl+D)
+
+  Step 2: Create file2
+      $ cat > file2
+      $ This is file2
+        (Ctrl+D)
+
+  Step 3: Join both into file3
+      $ cat file1 file2 > file3
+
+  Step 4: Show file3
+      $ cat file3
+
+ALL COMMANDS (copy-paste):
+  cat > file1
+  This is file1
+  cat > file2
+  This is file2
+  cat file1 file2 > file3
+  cat file3
+
+NOTE: Use >> to append instead of overwrite.

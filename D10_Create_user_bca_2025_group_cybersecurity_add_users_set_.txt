@@ -1,0 +1,41 @@
+======================================================================
+[D10] Create user bca_2025 group cybersecurity add users set group password rename group
+======================================================================
+QUESTION:
+Create a user with user id bca_2025, create a group cybersecurity, add the user bca_2025 & bca_2024 to group cybersecurity. Set the group password and show the result. Rename the group cybersecurity to cybersecurity_25.
+
+COMMAND SUMMARY:
+  useradd | groupadd | usermod -aG | gpasswd | groupmod -n
+
+STEPS TO MAKE:
+  Step 1: Create the users
+      $ useradd bca_2025
+      $ useradd bca_2024     # skip if already exists
+
+  Step 2: Create group
+      $ groupadd cybersecurity
+
+  Step 3: Add both users
+      $ usermod -aG cybersecurity bca_2025
+      $ usermod -aG cybersecurity bca_2024
+
+  Step 4: Set group password
+      $ gpasswd cybersecurity
+
+  Step 5: Show result
+      $ getent group cybersecurity
+
+  Step 6: Rename the group
+      $ groupmod -n cybersecurity_25 cybersecurity
+      $ getent group cybersecurity_25
+
+ALL COMMANDS (copy-paste):
+  useradd bca_2025
+  useradd bca_2024     # skip if already exists
+  groupadd cybersecurity
+  usermod -aG cybersecurity bca_2025
+  usermod -aG cybersecurity bca_2024
+  gpasswd cybersecurity
+  getent group cybersecurity
+  groupmod -n cybersecurity_25 cybersecurity
+  getent group cybersecurity_25

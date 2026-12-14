@@ -1,0 +1,27 @@
+======================================================================
+[O25] Schedule job to display Hello on 10th June at 10:30 PM
+======================================================================
+QUESTION:
+Schedule a job to display "Hello" message on 10th June at 10:30 PM. (Dec 2016)
+
+COMMAND SUMMARY:
+  at | atq
+
+STEPS TO MAKE:
+  Step 1: Start atd
+      $ systemctl start atd
+
+  Step 2: Schedule (10:30 PM = 22:30)
+      $ at 22:30 June 10
+      $ at> echo "Hello" > /dev/pts/0
+      $ at> (Ctrl+D)
+
+  Step 3: Show result
+      $ atq
+
+ALL COMMANDS (copy-paste):
+  systemctl start atd
+  at 22:30 June 10
+  atq
+
+NOTE: Get your terminal with the tty command. Same method as P04.

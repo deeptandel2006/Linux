@@ -1,0 +1,37 @@
+======================================================================
+[P05] View IP save in IPAddress file then set IP 192.16.10.115
+======================================================================
+QUESTION:
+First view an IP address of your PC, save the output in a file IPAddress and then set an IP address as 192.16.10.115 with appropriate net mask and show the IP address is set.
+
+COMMAND SUMMARY:
+  ifconfig / ip addr | redirect > | ifconfig netmask
+
+STEPS TO MAKE:
+  Step 1: Find interface name (ens33, eth0, enp0s3 ...)
+      $ ip addr show
+
+  Step 2: View IP and save to file
+      $ ifconfig > IPAddress
+        # or: ip addr show > IPAddress
+      $ cat IPAddress
+
+  Step 3: Set new IP (192.16.x.x is Class C so mask is 255.255.255.0)
+      $ ifconfig ens33 192.16.10.115 netmask 255.255.255.0 up
+        # OR modern way:
+      $ ip addr add 192.16.10.115/24 dev ens33
+
+  Step 4: Show the result
+      $ ifconfig ens33
+      $ ip addr show ens33
+
+ALL COMMANDS (copy-paste):
+  ip addr show
+  ifconfig > IPAddress
+  cat IPAddress
+  ifconfig ens33 192.16.10.115 netmask 255.255.255.0 up
+  ip addr add 192.16.10.115/24 dev ens33
+  ifconfig ens33
+  ip addr show ens33
+
+NOTE: Replace ens33 with your interface. If ifconfig is missing: yum install net-tools. This change is temporary (lost on reboot).

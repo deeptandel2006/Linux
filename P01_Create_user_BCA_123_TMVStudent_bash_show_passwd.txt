@@ -1,0 +1,36 @@
+======================================================================
+[P01] Create user BCA@123 TMVStudent bash show passwd
+======================================================================
+QUESTION:
+Create a user with your name and set password as BCA@123, comment as TMVStudent and shell as /bin/bash. Show the result by displaying the contents of /etc/passwd file.
+
+COMMAND SUMMARY:
+  useradd -c -s | passwd / chpasswd | cat /etc/passwd
+
+STEPS TO MAKE:
+  Step 1: Become root
+      $ su -
+        # or: sudo -i
+
+  Step 2: Create the user with comment and shell
+      $ useradd -c "TMVStudent" -s /bin/bash yourname
+
+  Step 3: Set the password BCA@123
+      $ passwd yourname
+        # type BCA@123 twice
+        # OR in one line:
+      $ echo "yourname:BCA@123" | chpasswd
+
+  Step 4: Show the result
+      $ cat /etc/passwd
+      $ grep yourname /etc/passwd
+
+ALL COMMANDS (copy-paste):
+  su -
+  useradd -c "TMVStudent" -s /bin/bash yourname
+  passwd yourname
+  echo "yourname:BCA@123" | chpasswd
+  cat /etc/passwd
+  grep yourname /etc/passwd
+
+NOTE: Replace yourname with your real name (lowercase).

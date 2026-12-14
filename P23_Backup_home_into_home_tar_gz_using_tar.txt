@@ -1,0 +1,21 @@
+======================================================================
+[P23] Backup /home into home.tar.gz using tar
+======================================================================
+QUESTION:
+Take a backup of /home directory using tar command in the file home.tar.gz. Use appropriate option for tar command.
+
+COMMAND SUMMARY:
+  tar -cvzf
+
+STEPS TO MAKE:
+  Step 1: Create gzip backup
+      $ tar -cvzf home.tar.gz /home
+
+  Step 2: Show the result
+      $ ls -lh home.tar.gz
+      $ tar -tzf home.tar.gz | head
+
+ALL COMMANDS (copy-paste):
+  tar -cvzf home.tar.gz /home
+  ls -lh home.tar.gz
+  tar -tzf home.tar.gz | head

@@ -1,0 +1,25 @@
+======================================================================
+[O07] usermod change comment student uid 7000 shell /bin/sh
+======================================================================
+QUESTION:
+Create a user with your name. Change user setting using usermod command as follows: comment as student, uid as 7000, shell as /bin/sh. Show the result. (May 2016)
+
+COMMAND SUMMARY:
+  useradd | usermod -c -u -s
+
+STEPS TO MAKE:
+  Step 1: Create user
+      $ useradd yourname
+
+  Step 2: Modify
+      $ usermod -c student -u 7000 -s /bin/sh yourname
+
+  Step 3: Show result
+      $ grep yourname /etc/passwd
+      $ id yourname
+
+ALL COMMANDS (copy-paste):
+  useradd yourname
+  usermod -c student -u 7000 -s /bin/sh yourname
+  grep yourname /etc/passwd
+  id yourname

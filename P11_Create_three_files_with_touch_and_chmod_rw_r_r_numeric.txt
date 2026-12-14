@@ -1,0 +1,23 @@
+======================================================================
+[P11] Create three files with touch and chmod rw-r--r-- numeric
+======================================================================
+QUESTION:
+Create three files at a time using touch command. Change the permissions of these files as rw-r--r-- using numeric method.
+
+COMMAND SUMMARY:
+  touch | chmod 644 | ls -l
+
+STEPS TO MAKE:
+  Step 1: Create 3 files at once
+      $ touch f1 f2 f3
+
+  Step 2: Set rw-r--r-- (6=rw-, 4=r--, 4=r--) = 644
+      $ chmod 644 f1 f2 f3
+
+  Step 3: Show result
+      $ ls -l f1 f2 f3
+
+ALL COMMANDS (copy-paste):
+  touch f1 f2 f3
+  chmod 644 f1 f2 f3
+  ls -l f1 f2 f3
